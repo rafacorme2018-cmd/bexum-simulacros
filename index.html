@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEXUM · Simulacros concurso docente</title>
+<meta name="claude:search" content="Página web de BEXUM: simulacro virtual en forma de cuadernillo para preparar la prueba escrita del concurso de méritos docente y directivo docente en Colombia, con 23 pruebas ilustradas: pedagógica, rector, coordinador y áreas específicas. El docente se registra, pide precios por WhatsApp, activa con un código el simulacro que compró y recibe un informe de resultados con justificaciones. Incluye 4 pruebas de aptitudes y competencias básicas de 140 preguntas (matemáticas, primaria, directivo y orientador). Preguntas con Opción A, B y C en hoja tipo Word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="art.js"></script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#121418,#eef0f4);--mute:light-dark(#5b6170,#a3a9b8);
+--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#121418,#ffe7a0);
+--blue:light-dark(#1f4bb8,#7ea2ff);--blueink:light-dark(#ffffff,#0c1426);
+--red:light-dark(#c81e3a,#ff7a8c);--ok:light-dark(#137a43,#5fd69a);--warn:light-dark(#b35c00,#ffb24d);
+--card:light-dark(#f4f5f8,#181d28);--line:light-dark(#dde0e7,#2a3142);--soft:light-dark(#eef2ff,#1a2340);
+--desk:light-dark(#eef1f6,#0b0e14);--paper:light-dark(#fffefa,#191d27);--paperline:light-dark(#e6e1d3,#2c3344);
+--serif:"Times New Roman",Times,"Liberation Serif",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{display:block;max-width:100%;height:auto}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:Outfit,sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+/* hero */
+.hero{background:var(--sun);color:var(--sunink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{margin-top:10px}
+.lead{font-size:18px;max-width:58ch;margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:24px}
+.facts b{font-family:Outfit,sans-serif;font-size:32px;display:block;line-height:1}
+.facts span{font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btn.alt{color:var(--sunink);border-color:currentColor}
+.quote{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:19px;max-width:52ch;border-left:4px solid var(--sunink);padding-left:14px;min-height:3.2em}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid transparent;background:var(--blue);color:var(--blueink);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* por qué */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:20px}
+.why article{background:var(--card);border-radius:18px;padding:20px}
+.why svg{width:72px;margin-bottom:12px}
+.why p{font-size:15px;color:var(--mute);margin-top:6px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.goal ul{margin:16px 0 0;padding-left:20px;display:grid;gap:8px}
+.goal .art{border-radius:20px;overflow:hidden}
+/* setup */
+.grid{display:grid;gap:clamp(16px,2.5vw,28px)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
+.pick label{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:var(--bg)}
+.pick input{position:absolute;opacity:0}
+.pick label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.pick label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.pick b{font-family:Outfit,sans-serif;font-size:20px;display:block}
+.pick small{color:var(--mute);font-size:14px}
+.soon{margin-top:12px;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--card);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.comps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.comps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.comps .n{font-family:Outfit,sans-serif;font-weight:700;font-size:15px;background:var(--sun);color:var(--sunink);border-radius:10px;height:44px;display:grid;place-items:center}
+.comps p{font-size:14px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:4px;margin-top:12px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--blueink)}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label{font-size:14px;font-weight:600}
+select,input[type=number]{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font-size:16px;width:100%}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--blue)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.hist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.hist li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px;flex-wrap:wrap}
+.hist b{font-family:Outfit,sans-serif;font-size:17px}
+.load{font-size:14px;color:var(--mute);min-height:20px;margin-top:8px}
+/* papel / cuadernillo */
+.desk{background:var(--desk)}
+.paper{background:var(--paper);border:1px solid var(--paperline);border-radius:6px;box-shadow:0 2px 0 var(--paperline),0 6px 0 -2px var(--paper),0 7px 0 -1px var(--paperline),0 24px 48px -28px rgba(0,0,0,.45);padding:clamp(20px,4vw,52px);position:relative}
+.phead{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-family:var(--serif);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:3px double var(--paperline);padding-bottom:10px;margin-bottom:18px}
+.pfoot{display:flex;justify-content:space-between;gap:10px;font-family:var(--serif);font-size:14px;color:var(--mute);border-top:1px solid var(--paperline);padding-top:10px;margin-top:28px}
+/* portada */
+.cover{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
+.cover .ttl{font-family:var(--serif);text-align:left}
+.cover .ttl small{display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.cover .ttl b{display:block;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:8px 0 6px}
+.cover .ttl span{font-size:19px}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.boxes div{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;font-family:var(--serif)}
+.boxes b{display:block;font-family:Outfit,sans-serif;font-size:26px;line-height:1.1}
+.boxes span{font-size:14px}
+.inst{font-family:var(--serif);font-size:18px;line-height:1.5;padding-left:22px;margin:10px 0 0;display:grid;gap:6px}
+.cover h3{font-family:var(--serif);font-size:19px;text-transform:uppercase;letter-spacing:.05em;margin-top:22px}
+.clist{list-style:none;padding:0;margin:8px 0 0;font-family:var(--serif);font-size:17px;display:grid;gap:4px}
+.clist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--paperline);padding:3px 0}
+.ribbon{background:var(--sun);color:var(--sunink);border-radius:14px;padding:16px 18px;font-family:Outfit,sans-serif;font-weight:600;font-size:19px;line-height:1.3;margin-top:16px}
+/* barra de prueba */
+.bar{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink)}
+.bar .wrap{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.bar .t{font-family:Outfit,sans-serif;font-weight:700;font-size:18px;flex:1 1 220px}
+.clock{font-family:Outfit,sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--red)}
+.prog{height:8px;background:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.15));border-radius:9px;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;background:var(--sunink);border-radius:9px;transition:width .3s}
+.qlay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,36px);align-items:start;max-width:1240px;margin:0 auto}
+.chip{display:inline-block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;background:var(--soft);color:var(--blue);border-radius:99px;padding:4px 12px;text-transform:none;letter-spacing:0}
+.qn{font-family:var(--serif);font-weight:700;font-size:22px;margin:14px 0 8px}
+.stem{font-family:var(--serif);font-size:clamp(19px,2.1vw,22px);line-height:1.55;max-width:72ch}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opt{display:grid;grid-template-columns:118px minmax(0,1fr);text-align:left;width:100%;min-height:64px;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
+.opt .L{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:var(--card);border-right:2px solid var(--line);padding:10px 6px}
+.opt .L small{font-family:Outfit,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em}
+.opt .L b{font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center}
+.opt .T{font-family:var(--serif);font-size:clamp(17px,1.8vw,19px);line-height:1.45;padding:14px 18px;align-self:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--soft)}
+.opt.sel .L{background:var(--blue);border-color:var(--blue);color:var(--blueink)}
+.opt.good{border-color:var(--ok);background:light-dark(#e7f6ee,#12261c)}
+.opt.good .L{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--red);background:light-dark(#fdecef,#2a141a)}
+.opt.bad .L{background:var(--red);border-color:var(--red);color:var(--bg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:14px;padding:16px 18px;border-left:6px solid var(--ok);background:var(--card)}
+.fb.no{border-left-color:var(--red)}
+.fb.info{border-left-color:var(--blue)}
+.fb h3{margin-bottom:6px}
+.fb p{font-family:var(--serif);font-size:18px}
+.cheer{display:flex;gap:12px;align-items:center;margin-top:16px;background:var(--sun);color:var(--sunink);border-radius:14px;padding:12px 16px;font-weight:600}
+.cheer svg{width:40px;flex:none}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.nav .sp{flex:1}
+.flag[aria-pressed=true]{border-color:var(--warn);color:var(--warn)}
+.side{position:sticky;top:96px}
+.side h3{margin-bottom:4px}
+.sheet{max-height:min(62vh,560px);overflow:auto;position:relative;margin-top:10px;padding-right:4px;display:grid;gap:4px}
+.sr{display:grid;grid-template-columns:44px repeat(3,40px);gap:6px;align-items:center;border-radius:8px;padding:2px}
+.sr.cur{background:var(--soft)}
+.sr .sn{min-height:40px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px;text-align:right;padding-right:6px;border-radius:8px}
+.sr.m .sn{color:var(--warn)}
+.sr.m .sn::after{content:" ⚑"}
+.bb{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--mute);font-family:Outfit,sans-serif;font-weight:700;font-size:14px;padding:0}
+.bb.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bb.g{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.bb.w{background:var(--red);border-color:var(--red);color:var(--bg)}
+.bb:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:2px solid var(--line)}
+/* presentación */
+body.pres .qlay{grid-template-columns:minmax(0,1fr);max-width:1180px}
+body.pres .side{display:none}
+body.pres .stem{font-size:clamp(22px,2.8vw,34px);max-width:none}
+body.pres .opt .T{font-size:clamp(19px,2.3vw,28px)}
+body.pres .opt{grid-template-columns:140px minmax(0,1fr)}
+body.pres .qn{font-size:clamp(24px,2.6vw,32px)}
+body.pres .fb p{font-size:clamp(18px,2vw,24px)}
+/* resultados */
+.hero .wrap.score{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center}
+.medal{width:clamp(110px,14vw,170px)}
+.big{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(72px,12vw,132px);line-height:.9}
+.big small{font-size:.32em;font-weight:600}
+.lvl{display:inline-block;margin-top:12px;font-weight:700;border-radius:99px;padding:6px 14px;background:var(--sunink);color:var(--sun)}
+.scale{position:relative;height:16px;border-radius:9px;background:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.15));margin-top:22px;max-width:640px}
+.scale i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--sunink)}
+.scale em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--red);left:60%}
+.scale+p{font-size:14px;margin-top:8px;max-width:640px}
+.cbars{display:grid;gap:16px;margin-top:16px}
+.cb .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.cb .top b{font-family:Outfit,sans-serif;font-size:18px}
+.cb .track{height:14px;border-radius:9px;background:var(--card);margin-top:6px;position:relative;overflow:hidden}
+.cb .track i{display:block;height:100%;border-radius:9px}
+.cb .track em{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:60%;opacity:.5}
+.cb small{color:var(--mute);font-size:13px}
+.tips{display:grid;gap:12px;margin-top:12px}
+.tips div{background:var(--card);border-radius:14px;padding:14px 16px}
+.tips b{display:block;margin-bottom:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-weight:600;font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rev{display:grid;gap:14px}
+.ri{border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--paper)}
+.ri.ok{border-left:8px solid var(--ok)}.ri.no{border-left:8px solid var(--red)}.ri.na{border-left:8px solid var(--warn)}
+.ri .meta{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.ri>p{font-family:var(--serif);font-size:18px}
+.ri ol{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.ri li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;font-family:var(--serif);font-size:17px;padding:6px 8px;border-radius:8px}
+.ri li b{font-family:Outfit,sans-serif;font-size:14px;letter-spacing:.04em;padding-top:2px}
+.ri li.k{background:light-dark(#e7f6ee,#12261c)}
+.ri li.u{background:light-dark(#fdecef,#2a141a)}
+.ri .jus{font-family:var(--serif);font-size:17px;border-top:1px solid var(--paperline);padding-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+footer{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:980px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.two,.qlay,.goal,.cover{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}.side{position:static}.hero .wrap.score{grid-template-columns:auto minmax(0,1fr)}.hero .wrap.score>div:last-child{grid-column:1/-1}.hero .art{max-width:440px}}
+@media(max-width:600px){.why{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:84px minmax(0,1fr)}.opt .L small{font-size:10px}.opt .L b{width:38px;height:38px;font-size:22px}.boxes{grid-template-columns:minmax(0,1fr)}body.pres .opt{grid-template-columns:84px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- protección del cuadernillo ---- */
+body.guard #vCover,body.guard #vQuiz,body.guard #vRes{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.guard input,body.guard textarea,body.guard select{-webkit-user-select:text;user-select:text}
+body.guard img,body.guard svg{-webkit-user-drag:none}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:30;background-repeat:repeat;opacity:.16}
+.shield{position:fixed;inset:0;z-index:70;background:var(--desk);display:grid;place-items:center;padding:24px;text-align:center}
+.shield div{max-width:460px;background:var(--bg);border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.shield b{display:block;font-family:Outfit,sans-serif;font-size:22px;margin-bottom:8px}
+.warn{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:15px;text-align:justify;hyphens:auto}
+@media print{body>*{display:none!important}body::after{content:"La impresión de los cuadernillos de BEXUM no está permitida.";display:block;font:20px sans-serif;padding:40px}}
+
+/* ---- texto justificado, como hoja de Word ---- */
+.stem,.opt .T,.fb p,.ri>p,.ri li span,.ri .jus,.inst li,.tinfo p,.tinfo li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.paper .stem{max-width:none}
+/* ---- ilustraciones ---- */
+.illu{border-radius:18px;overflow:hidden;line-height:0;border:3px solid var(--ink)}
+.illu svg{width:100%;height:auto;display:block}
+.bart{margin:-4px 0 14px}
+/* ---- catálogo ---- */
+.cat{background:light-dark(#fff8dc,#16140c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.card .illu{border:0;border-bottom:2px solid var(--ink);border-radius:0}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:20px}
+.card small{color:var(--mute);font-size:14px}
+.card .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.card .pr b{font-family:Outfit,sans-serif;font-size:22px}
+.tag{display:inline-block;font-family:Outfit,sans-serif;font-weight:700;font-size:13px;border-radius:99px;padding:3px 10px;background:var(--soft);color:var(--blue)}
+.tag.on{background:var(--ok);color:#fff}
+.card .row{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--mute)}
+/* ---- acceso ---- */
+.acc .panel h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.acc input,.acc select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.acc input:focus,.acc select:focus{outline:3px solid var(--blue);outline-offset:1px}
+.acc .field{margin-bottom:12px}
+.acc label{font-weight:600;display:block;margin-bottom:4px}
+.code{font-family:ui-monospace,Menlo,monospace!important;letter-spacing:.08em;text-transform:uppercase}
+.msg{min-height:1.5em;font-weight:600;margin:8px 0 0}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--red)}
+.mine{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.mine li{background:var(--ok);color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.mine li.none{background:var(--card);color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);font-family:Outfit,sans-serif;font-weight:800;background:var(--sun);color:var(--sunink);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.pay{background:var(--sun);color:var(--sunink);border-radius:12px;padding:10px 14px;margin:10px 0}
+.wa{background:#1f8f4e!important;border-color:#1f8f4e!important;color:#fff!important}
+.wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+/* ---- bloqueo en el selector ---- */
+.pick label{position:relative}
+.pick .badge{position:absolute;top:8px;right:8px;font-family:Outfit,sans-serif;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.pick label.open .badge{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lock{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--soft);border-radius:16px;padding:16px;margin-top:6px}
+.lock svg{width:64px;height:64px}
+.lock p{margin:6px 0 10px}
+/* ---- portada: estructura de la prueba ---- */
+.clist li div{flex:1}.clist small{display:block;font-size:15px;color:var(--mute);text-align:justify;hyphens:auto;margin-top:2px}.clist small b{color:var(--ink)}
+.passbox{background:var(--sun);color:var(--sunink);border-radius:10px;padding:10px 14px}
+.comps p,.tips div,.lead,.lock p,.steps span,.dlg p{text-align:justify;hyphens:auto}
+.tinfo{background:light-dark(#f2f6ff,#151c2e);border:2px solid var(--blue);border-radius:14px;padding:14px 18px;margin-top:18px;font-family:var(--serif);font-size:17px;line-height:1.5}
+.tinfo h3{margin-top:0!important;color:var(--blue)}
+.tinfo ul{padding-left:20px;margin:8px 0}
+.tinfo b{font-family:var(--serif)}
+.cvart{margin-bottom:14px}
+.lic{font-family:var(--serif);font-size:14px;color:var(--mute)}
+/* ---- ventana de precios ---- */
+.ov{position:fixed;inset:0;background:rgba(10,12,18,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.ov.hide{display:none}
+.dlg{background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:clamp(18px,3vw,32px);box-shadow:8px 8px 0 var(--ink)}
+.dlg h2{font-size:clamp(26px,3.4vw,36px)}
+.plist{display:grid;gap:12px;margin:18px 0}
+.plist div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.plist div.best{border-color:var(--ink);background:var(--sun);color:var(--sunink)}
+.plist b{font-family:Outfit,sans-serif;font-size:18px}
+.plist strong{font-family:Outfit,sans-serif;font-size:26px;grid-row:span 2}
+.plist small{font-size:14px}
+/* ---- envío de resultados ---- */
+.send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.send{grid-template-columns:minmax(0,1fr)}}
+.send textarea{width:100%;min-height:260px;font:15px/1.5 var(--serif);padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-align:justify}
+
+/* ---- encabezado BEXUM ---- */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:Outfit,sans-serif;font-weight:800;font-size:26px;letter-spacing:.04em}
+.logo small{display:block;font-size:12px;color:var(--mute);line-height:1.1}
+.top nav{display:flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 4px;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--sun)}
+@media(max-width:860px){.top nav{order:3;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}.top nav a{flex:none}}
+html{scroll-padding-top:90px}
+.band h2,#vRes h1,.dlg h2,.cover .ttl{text-align:center}
+.band h2+.lead,.band h2+p{margin-left:auto;margin-right:auto;text-align:center}
+.panel h2,.panel>h3,.cover h3,.tinfo h3,.two>div>h2{text-align:center}
+.faq{display:grid;gap:10px;margin-top:16px}
+.faq details{border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+.faq summary{font-weight:700;cursor:pointer;min-height:28px}
+.faq p{margin:8px 0 0;text-align:justify;hyphens:auto}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.contact div{border:2px solid var(--ink);border-radius:16px;padding:16px;background:var(--bg);box-shadow:5px 5px 0 var(--ink)}
+.contact b{font-family:Outfit,sans-serif;font-size:24px;display:block}
+footer .brand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ctx{margin:10px 0 6px;display:grid;gap:14px}.ctx .tb{border:2px solid var(--paperline);border-left:6px solid var(--blue);border-radius:10px;padding:14px 18px;background:light-dark(#fbfaf5,#1d2230)}.ctx .tb b{display:block;font-family:Outfit,sans-serif;font-size:15px;margin-bottom:6px;color:var(--blue)}.ctx .tb p{font-family:var(--serif);font-size:clamp(17px,1.9vw,19px);line-height:1.55;text-align:justify;hyphens:auto;margin:0 0 8px;white-space:pre-line}.ctx figure{margin:0;background:#fff;border:2px solid var(--paperline);border-radius:10px;padding:10px;max-width:520px;justify-self:center;width:100%}.ctx figure svg{width:100%;height:auto}.ri .ctx details{font-family:var(--serif)}.ri .ctx summary{cursor:pointer;font-weight:600}
+footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans-serif;font-size:20px}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4bb8"/><path d="M12 9h10a7 7 0 0 1 4.5 12.4A7.5 7.5 0 0 1 22.5 31H12z" fill="#ffd23f"/><path d="M17 14h4.5a2.6 2.6 0 0 1 0 5.2H17zM17 23h5.2a2.8 2.8 0 0 1 0 5.6H17z" fill="#1f4bb8"/></svg><span><b>BEXUM</b><small>Simulacros concurso docente</small></span></a>
+  <nav aria-label="Secciones"><a href="#catalogo">Simulacros</a><a href="#catalogo" id="navPrices">Precios</a><a href="#acceso">Comprar e ingresar</a><a href="#empezar">Resolver</a><a href="#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<!-- ======================= INICIO ======================= -->
+<main id="vSetup">
+  <section class="band hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">BEXUM · Concurso de méritos docente · Colombia</p>
+        <h1>Su plaza docente se gana pregunta a pregunta</h1>
+        <p class="lead">Un cuadernillo virtual con preguntas como las de la prueba escrita de la CNSC. Resuelva, equivóquese aquí y no el día del examen, y aprenda de la justificación de cada respuesta.</p>
+        <div class="facts">
+          <div><b>10.060</b><span>preguntas con justificación</span></div>
+          <div><b>120</b><span>competencias evaluadas</span></div>
+          <div><b>A · B · C</b><span>única respuesta</span></div>
+        </div>
+        <div class="cta"><a class="btn" href="#catalogo">Ver los 23 simulacros</a><button class="btn alt" type="button" id="heroPrices">Ver precios</button><a class="btn wa" id="heroWa" href="#acceso" target="_blank" rel="noopener">Comprar por WhatsApp</a></div>
+        <p class="quote" id="quote"></p>
+      </div>
+      <div class="art">
+        <!-- Ilustración: docente sube la escalera hacia su plaza -->
+        <svg viewBox="0 0 525 450" role="img" aria-label="Una docente con su cuadernillo sube la escalera Practico, Aprendo, Apruebo y levanta la bandera de su plaza docente">
+          <circle cx="285" cy="215" r="200" fill="#fff6d1"/>
+          <g fill="#fff" opacity=".9"><circle cx="110" cy="70" r="5"/><circle cx="470" cy="300" r="4"/><circle cx="80" cy="250" r="3"/></g>
+          <!-- burbujas de respuesta -->
+          <g font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+            <circle cx="78" cy="118" r="22" fill="#fff" stroke="#121418" stroke-width="3"/><text x="78" y="125" fill="#121418">A</text>
+            <circle cx="132" cy="80" r="22" fill="#121418"/><text x="132" y="87" fill="#fff">B</text>
+            <circle cx="186" cy="118" r="22" fill="#fff" stroke="#121418" stroke-width="3"/><text x="186" y="125" fill="#121418">C</text>
+          </g>
+          <!-- estrellas -->
+          <g fill="#c81e3a"><path d="M250 40 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z"/></g>
+          <g fill="#1f4bb8"><path d="M490 120 l4 9 10 1.5 -7 7 1.5 10 -8.5 -5 -8.5 5 1.5 -10 -7 -7 10 -1.5z"/></g>
+          <!-- escalera -->
+          <rect x="40" y="340" width="150" height="80" rx="8" fill="#5b7fe0"/>
+          <rect x="190" y="276" width="150" height="144" rx="8" fill="#1f4bb8"/>
+          <rect x="340" y="206" width="150" height="214" rx="8" fill="#163a91"/>
+          <g font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="20" fill="#fff" text-anchor="middle" letter-spacing="1">
+            <text x="115" y="388">PRACTICO</text><text x="265" y="352">APRENDO</text><text x="415" y="320">APRUEBO</text>
+          </g>
+          <g fill="#ffd23f" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="15" text-anchor="middle"><text x="115" y="410">1</text><text x="265" y="374">2</text><text x="415" y="342">3</text></g>
+          <!-- docente -->
+          <rect x="398" y="160" width="11" height="48" rx="4" fill="#23262f"/>
+          <rect x="416" y="160" width="11" height="48" rx="4" fill="#23262f"/>
+          <path d="M392 166 L401 104 Q412 96 424 104 L433 166 Z" fill="#c81e3a"/>
+          <path d="M403 104 Q412 112 422 104" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M398 112 L378 138" stroke="#b9805a" stroke-width="9" stroke-linecap="round"/>
+          <rect x="358" y="128" width="30" height="36" rx="3" fill="#fff" stroke="#121418" stroke-width="2.5" transform="rotate(-12 373 146)"/>
+          <path d="M364 140 h16 M364 148 h16 M364 156 h10" stroke="#1f4bb8" stroke-width="2" transform="rotate(-12 373 146)"/>
+          <path d="M427 112 L448 70" stroke="#b9805a" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="412" cy="80" r="19" fill="#b9805a"/>
+          <path d="M392 82 Q390 52 412 56 Q436 54 432 84 Q428 66 412 66 Q398 66 392 82 Z" fill="#3b2416"/>
+          <path d="M392 82 Q388 100 396 108" fill="none" stroke="#3b2416" stroke-width="6" stroke-linecap="round"/>
+          <path d="M405 86 q7 6 14 0" fill="none" stroke="#3b2416" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="405" cy="78" r="2.2" fill="#3b2416"/><circle cx="419" cy="78" r="2.2" fill="#3b2416"/>
+          <!-- bandera -->
+          <line x1="450" y1="20" x2="450" y2="92" stroke="#121418" stroke-width="4" stroke-linecap="round"/>
+          <path d="M452 22 h64 l-10 15 l10 15 h-64 z" fill="#ffd23f" stroke="#121418" stroke-width="2.5"/>
+          <text x="480" y="41.5" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="10" fill="#121418" text-anchor="middle">MI PLAZA</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Por qué prepararse con este simulacro</h2>
+      <div class="why">
+        <article>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="8" width="48" height="58" rx="6" fill="#ffd23f"/><rect x="24" y="4" width="24" height="10" rx="3" fill="#121418"/><g fill="none" stroke="#121418" stroke-width="3" stroke-linecap="round"><path d="M20 28 l4 4 8-8"/><path d="M38 28 h14"/><path d="M20 44 l4 4 8-8"/><path d="M38 44 h14"/></g></svg>
+          <h3>Como la prueba real</h3><p>Cuadernillo con portada e instrucciones, preguntas situacionales de única respuesta y hoja de respuestas con burbujas A, B y C.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="30" r="20" fill="#1f4bb8"/><rect x="27" y="48" width="18" height="12" rx="3" fill="#121418"/><path d="M30 30 l5 6 9-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M36 2v4M8 30h4M60 30h4M14 10l3 3M58 10l-3 3"/></g></svg>
+          <h3>Aprende de cada error</h3><p>Cada pregunta trae su justificación: por qué la clave es correcta y qué norma o principio pedagógico la sostiene.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="40" width="12" height="24" rx="3" fill="#c81e3a"/><rect x="26" y="28" width="12" height="36" rx="3" fill="#ffd23f"/><rect x="44" y="14" width="12" height="50" rx="3" fill="#137a43"/><path d="M6 66h60" stroke="#121418" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Mide sus competencias</h3><p>Puntaje sobre 100, nivel por competencia y una lista de lo que debe reforzar primero.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="8" width="60" height="38" rx="4" fill="#fff" stroke="#121418" stroke-width="3"/><path d="M14 18h30M14 26h44M14 34h24" stroke="#1f4bb8" stroke-width="3" stroke-linecap="round"/><path d="M36 46v8M24 66l12-12 12 12" stroke="#121418" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+          <h3>Para talleres</h3><p>El modo presentación muestra las preguntas en grande para resolverlas en grupo y revelar la respuesta cuando usted decida.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band desk">
+    <div class="wrap goal">
+      <div class="art">
+        <!-- Ilustración: aula que da la bienvenida a la nueva docente -->
+        <svg viewBox="0 0 560 360" role="img" aria-label="Un aula con estudiantes que levantan la mano y un tablero que dice: Bienvenida, profe. Nombramiento en propiedad.">
+          <rect width="560" height="360" fill="#dfe8ff"/>
+          <rect y="290" width="560" height="70" fill="#c9a66b"/>
+          <rect x="40" y="34" width="330" height="170" rx="8" fill="#6b4a2b"/>
+          <rect x="50" y="44" width="310" height="150" rx="4" fill="#1f5f46"/>
+          <g font-family="Georgia,'Times New Roman',serif" fill="#fff">
+            <text x="205" y="100" font-size="30" text-anchor="middle" font-style="italic">¡Bienvenida, profe!</text>
+            <text x="205" y="138" font-size="17" text-anchor="middle" opacity=".9">Nombramiento en propiedad ✓</text>
+            <text x="70" y="178" font-size="15" opacity=".7">a² + b² = c²</text>
+            <text x="270" y="178" font-size="15" opacity=".7">ABC ✿</text>
+          </g>
+          <rect x="390" y="40" width="130" height="90" rx="6" fill="#fff" stroke="#6b4a2b" stroke-width="4"/>
+          <g fill="#ffd23f"><circle cx="455" cy="85" r="26"/></g>
+          <path d="M443 85 l8 9 16-18" fill="none" stroke="#121418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- docente -->
+          <rect x="404" y="238" width="12" height="56" rx="4" fill="#23262f"/><rect x="422" y="238" width="12" height="56" rx="4" fill="#23262f"/>
+          <path d="M396 246 L406 176 Q419 166 432 176 L442 246 Z" fill="#c81e3a"/>
+          <path d="M408 186 L380 160" stroke="#8d5a3b" stroke-width="10" stroke-linecap="round"/>
+          <path d="M430 186 L446 226" stroke="#8d5a3b" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="419" cy="150" r="21" fill="#8d5a3b"/>
+          <path d="M397 152 Q394 120 419 124 Q446 122 441 154 Q436 134 419 134 Q403 134 397 152 Z" fill="#1d120b"/>
+          <path d="M411 158 q8 6 16 0" fill="none" stroke="#1d120b" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="411" cy="148" r="2.3" fill="#1d120b"/><circle cx="427" cy="148" r="2.3" fill="#1d120b"/>
+          <!-- estudiantes -->
+          <g>
+            <rect x="30" y="262" width="110" height="16" rx="4" fill="#8a6a3e"/><rect x="170" y="262" width="110" height="16" rx="4" fill="#8a6a3e"/>
+            <path d="M58 262 v-26 q22 -16 44 0 v26z" fill="#1f4bb8"/><circle cx="80" cy="218" r="17" fill="#e0b08a"/><path d="M63 216 q2-20 17-19 q17 0 17 19 q-6-10-17-10 q-11 0-17 10z" fill="#6b3a1e"/>
+            <path d="M100 240 L114 196" stroke="#e0b08a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M198 262 v-26 q22 -16 44 0 v26z" fill="#137a43"/><circle cx="220" cy="218" r="17" fill="#6f4429"/><path d="M203 214 q4-20 17-18 q14 0 17 18 q-8-8-17-8 q-9 0-17 8z" fill="#121418"/>
+            <path d="M240 240 L256 200" stroke="#6f4429" stroke-width="8" stroke-linecap="round"/>
+            <path d="M300 262 v-26 q22 -16 44 0 v26z" fill="#ffb24d"/><circle cx="322" cy="218" r="17" fill="#f1c9a5"/><path d="M305 212 q6-18 17-16 q13 0 17 16 q-8-4-17-4 q-9 0-17 4z" fill="#a0522d"/>
+            <rect x="290" y="262" width="80" height="16" rx="4" fill="#8a6a3e"/>
+          </g>
+          <g fill="#c81e3a"><path d="M150 230 l3 7 8 1 -6 5 1.5 8 -6.5 -4 -6.5 4 1.5 -8 -6 -5 8 -1z"/></g>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow" style="color:var(--blue)">Su meta</p>
+        <h2 style="margin-top:8px">Imagine el primer día en su aula, con nombramiento en propiedad</h2>
+        <p class="lead" style="font-size:17px">Esa imagen es la que vale la pena tener presente en cada sesión de estudio. El simulacro le muestra en qué está fuerte y en qué no, para que llegue a la prueba con confianza y no con dudas.</p>
+        <ul>
+          <li>Resuelva al menos un simulacro completo por semana.</li>
+          <li>Use la práctica por competencia para cerrar las brechas.</li>
+          <li>Repase las preguntas que falló hasta acertarlas todas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cat" id="catalogo">
+    <div class="wrap">
+      <h2>Elija el simulacro de su cargo y su área</h2>
+      <p class="lead" style="max-width:70ch">Cada simulacro es un cuadernillo ilustrado de preguntas tipo A, B y C (500 por banco; 140 en las pruebas de aptitudes y competencias básicas), con la justificación de cada respuesta y el resultado por competencia. Se habilita cuando confirmamos su pago.</p>
+      <div class="cards" id="cards"></div>
+      <p class="small" style="margin-top:16px">Una prueba docente cuesta $70.000 y una de directivos (rector o coordinador), $80.000. Pedagógica + su área: $90.000. Rector + Coordinador: $100.000. Aptitudes y competencias básicas: $70.000 (docentes) y $80.000 (directivos).</p>
+    </div>
+  </section>
+
+  <section class="band desk acc" id="acceso">
+    <div class="wrap two">
+      <div class="panel">
+        <h2>1. Regístrese</h2>
+        <form id="reg" novalidate>
+          <div class="field"><label for="fN">Nombre completo</label><input id="fN" autocomplete="name" required></div>
+          <div class="field"><label for="fE">Correo electrónico</label><input id="fE" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="fP">Simulacro que va a comprar</label><select id="fP"></select></div>
+          <div class="actions" style="margin-top:6px"><button class="btn" type="submit">Guardar mis datos</button><button class="btn alt" type="button" id="regPrices">Ver precios</button></div>
+          <p class="msg" id="regMsg" role="status"></p>
+        </form>
+        <a class="btn wa" id="waBuy" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:6px">Enviar comprobante por WhatsApp</a>
+        <p class="pay"><b>Pague por Nequi al 314 606 6202</b> y envíe el comprobante por WhatsApp.</p>
+        <p class="small" id="waNote"></p>
+        <p class="small">Su nombre y su correo se guardan solo en este navegador. Se usan para su informe de resultados y para el mensaje de WhatsApp.</p>
+      </div>
+      <div class="panel">
+        <h2>2. Active su código</h2>
+        <div class="field"><label for="fC">Código de acceso</label><input id="fC" class="code" placeholder="SC-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></div>
+        <div class="actions"><button class="btn" type="button" id="act">Activar simulacro</button></div>
+        <p class="msg" id="actMsg" role="status"></p>
+        <h3 style="margin-top:18px">Mis simulacros activos</h3>
+        <ul class="mine" id="mine"></ul>
+        <h3 style="margin-top:22px">Cómo funciona</h3>
+        <ol class="steps">
+          <li><span>Regístrese y elija el simulacro de su perfil: su cargo y su área.</span></li>
+          <li><span>Consigne el valor por Nequi al <b>314 606 6202</b> y envíe el comprobante por WhatsApp al mismo número.</span></li>
+          <li><span>Le enviamos un código personal que abre solo el simulacro que compró.</span></li>
+          <li><span>Actívelo aquí, resuelva el cuadernillo y envíese el informe con las justificaciones a su correo.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="empezar">
+    <div class="wrap grid">
+      <div>
+        <h2>3. Elija la prueba</h2>
+        <div class="pick" id="pick" role="radiogroup" aria-label="Prueba">
+          <label><input type="radio" name="bank" id="bk-ped" value="ped" checked>
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 12 q11-6 22 0 v36 q-11-6-22 0z" fill="#1f4bb8"/><path d="M50 12 q-11-6-22 0 v36 q11-6 22 0z" fill="#5b7fe0"/><circle cx="44" cy="10" r="7" fill="#c81e3a"/><path d="M44 3 q3-3 5-1" stroke="#137a43" stroke-width="2.5" fill="none"/></svg>
+            <span><b>Prueba pedagógica</b><small>Docentes de aula de todas las áreas y niveles · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-rec" value="rec">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4 L52 18 H4 Z" fill="#c81e3a"/><rect x="8" y="18" width="40" height="32" fill="#ffd23f"/><rect x="22" y="32" width="12" height="18" fill="#121418"/><rect x="12" y="24" width="8" height="8" fill="#fff"/><rect x="36" y="24" width="8" height="8" fill="#fff"/><rect x="4" y="50" width="48" height="4" fill="#121418"/></svg>
+            <span><b>Rector</b><small>Directivo docente · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-coo" value="coo">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="46" rx="5" fill="#137a43"/><rect x="20" y="3" width="16" height="8" rx="2" fill="#121418"/><circle cx="22" cy="24" r="5" fill="#fff"/><circle cx="36" cy="24" r="5" fill="#fff"/><path d="M14 40 q8-10 16 0 M28 40 q8-10 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>
+            <span><b>Coordinador</b><small>Directivo docente · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-mat" value="mat">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#c81e3a"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M12 18h12M18 12v12M32 18h12M13 33l10 10M23 33l-10 10M32 36h12M32 42h12"/></g></svg>
+            <span><b>Matemáticas</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-len" value="len">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 8h30l10 10v30H8z" fill="#1f4bb8"/><path d="M38 8v10h10" fill="#5b7fe0"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M16 26h24M16 34h24M16 42h14"/></g><path d="M40 30 l10-10 4 4 -10 10 -6 2z" fill="#ffd23f" stroke="#121418" stroke-width="2"/></svg>
+            <span><b>Lengua castellana</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-soc" value="soc">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#137a43"/><path d="M10 22 q8-6 14 0 t10 6 q6 2 8-4 M8 34 q10-2 14 4 t14 2 q6-2 10 2" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M28 4 v48 M4 28 h48" stroke="#fff" stroke-width="1.5" opacity=".5"/><path d="M38 10 l6 0 0 8 -6 -3z" fill="#c81e3a"/><path d="M38 10 v14" stroke="#121418" stroke-width="2"/></svg>
+            <span><b>Ciencias sociales</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-nat" value="nat">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M22 6h12M24 6v16L10 46a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L32 22V6" fill="#fff" stroke="#121418" stroke-width="3" stroke-linejoin="round"/><path d="M15 38h26l5 8a4 4 0 0 1-3.5 6h-29A4 4 0 0 1 10 46z" fill="#1f4bb8"/><circle cx="24" cy="44" r="3" fill="#ffd23f"/><circle cx="33" cy="41" r="2" fill="#fff"/><path d="M40 10 q8 2 8 12 q-8 0-10-8z" fill="#137a43"/></svg>
+            <span><b>Ciencias naturales</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-ing" value="ing">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 10h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#c81e3a"/><text x="21" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">ABC</text><path d="M24 26h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-4v7l-8-7H24a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z" fill="#1f4bb8"/><text x="37" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#ffd23f">Hi!</text></svg>
+            <span><b>Inglés</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-fil" value="fil">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="20" r="14" fill="#ffd23f"/><circle cx="23" cy="17" r="2" fill="#121418"/><circle cx="33" cy="17" r="2" fill="#121418"/><path d="M22 24 q6 5 12 0" stroke="#121418" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 52 h40 v-4 H8z M12 48 V34 M20 48 V34 M28 48 V34 M36 48 V34 M44 48 V34 M8 34 h40" stroke="#1f4bb8" stroke-width="3" fill="#1f4bb8"/><text x="46" y="14" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#c81e3a">?</text></svg>
+            <span><b>Filosofía</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-lec" value="lec">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 14 q12-6 24 0 v34 q-12-6-24 0z" fill="#1f4bb8"/><path d="M52 14 q-12-6-24 0 v34 q12-6 24 0z" fill="#c81e3a"/><circle cx="36" cy="26" r="9" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M42 33 l9 9" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/></svg>
+            <span><b>Lectura crítica</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-pre" value="pre">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="20" fill="#ffd23f"/><circle cx="21" cy="26" r="3" fill="#121418"/><circle cx="35" cy="26" r="3" fill="#121418"/><path d="M19 36 q9 8 18 0" stroke="#121418" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="4" width="14" height="14" rx="3" fill="#c81e3a"/><text x="11" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">A</text><rect x="38" y="4" width="14" height="14" rx="3" fill="#1f4bb8"/><text x="45" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">1</text></svg>
+            <span><b>Preescolar</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-pri" value="pri">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 L28 8 L50 26" fill="#c81e3a"/><rect x="10" y="26" width="36" height="24" fill="#fff" stroke="#121418" stroke-width="3"/><rect x="24" y="36" width="8" height="14" fill="#1f4bb8"/><rect x="14" y="31" width="7" height="7" fill="#ffd23f"/><rect x="35" y="31" width="7" height="7" fill="#ffd23f"/><path d="M28 8 v-6 l8 3 -8 3" fill="#137a43" stroke="#121418" stroke-width="1.5"/></svg>
+            <span><b>Básica primaria</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-efi" value="efi">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="34" cy="8" r="5" fill="#121418"/><path d="M33 14 l-6 14 l10 8 l-4 14 M27 28 l-10 4 M31 18 l12 6" stroke="#c81e3a" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="46" r="8" fill="#ffd23f" stroke="#121418" stroke-width="2"/><path d="M4 46 h16 M12 38 v16" stroke="#121418" stroke-width="1.5"/></svg>
+            <span><b>Educación física</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-art" value="art">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4 C12 4 4 16 4 28 c0 14 12 24 22 24 c4 0 6-3 4-7 c-2-4 1-7 5-7 h7 c6 0 10-4 10-11 C52 14 42 4 28 4z" fill="#fff" stroke="#121418" stroke-width="3"/><circle cx="16" cy="24" r="4.5" fill="#c81e3a"/><circle cx="24" cy="14" r="4.5" fill="#ffd23f"/><circle cx="36" cy="14" r="4.5" fill="#1f4bb8"/><circle cx="43" cy="25" r="4.5" fill="#137a43"/></svg>
+            <span><b>Educación artística</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-tec" value="tec">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="44" height="30" rx="3" fill="#1f4bb8" stroke="#121418" stroke-width="3"/><path d="M18 18 l-6 5 6 5 M38 18 l6 5 -6 5 M31 15 l-6 16" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 46 h52 l-4 6 H6z" fill="#121418"/><rect x="22" y="38" width="12" height="8" fill="#121418"/></svg>
+            <span><b>Tecnología e informática</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-rel" value="rel">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 12 q11-6 22 0 v36 q-11-6-22 0z" fill="#fff" stroke="#121418" stroke-width="3"/><path d="M50 12 q-11-6-22 0 v36 q11-6 22 0z" fill="#fff" stroke="#121418" stroke-width="3"/><path d="M39 16 v22 M33 23 h12" stroke="#c81e3a" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="26" r="6" fill="#ffd23f"/></svg>
+            <span><b>Educación religiosa</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-eti" value="eti">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 50 C10 38 4 28 4 18 a11 11 0 0 1 24-4 a11 11 0 0 1 24 4 c0 10-6 20-24 32z" fill="#c81e3a"/><path d="M17 26 l8 8 l14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>Ética y valores</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-ori" value="ori">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#fff" stroke="#121418" stroke-width="3"/><path d="M28 10 l6 18 -6 18 -6-18z" fill="#c81e3a"/><path d="M28 28 l6 0 -6 18 -6-18z" fill="#1f4bb8"/><circle cx="28" cy="28" r="3" fill="#ffd23f" stroke="#121418" stroke-width="1.5"/></svg>
+            <span><b>Docente orientador</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-apo" value="apo">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="16" cy="12" r="6" fill="#1f4bb8"/><circle cx="40" cy="12" r="6" fill="#c81e3a"/><path d="M6 40 q0-18 10-18 q10 0 12 10 q2-10 12-10 q10 0 10 18" fill="none" stroke="#121418" stroke-width="4" stroke-linecap="round"/><path d="M16 30 q12 14 24 0" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="48" r="5" fill="#137a43"/></svg>
+            <span><b>Docente de apoyo pedagógico</b><small>Área específica · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-abm" value="abm">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#0b7285"/><path d="M12 40 L24 26 L32 32 L44 16" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/><text x="14" y="18" font-family="Arial" font-weight="700" font-size="11" fill="#fff">A·B·C</text></svg>
+            <span><b>Aptitudes · Matemáticas</b><small>Docente de matemáticas de básica secundaria y media · 140 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-abp" value="abp">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#5f3dc4"/><path d="M10 40 q9-6 18 0 v-22 q-9-6-18 0z M46 40 q-9-6-18 0 v-22 q9-6 18 0z" fill="#fff"/><circle cx="44" cy="12" r="6" fill="#ffd23f"/></svg>
+            <span><b>Aptitudes · Básica primaria</b><small>Docente de básica primaria · 140 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-abd" value="abd">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#862e9c"/><path d="M28 10 L46 22 H10Z" fill="#ffd23f"/><rect x="14" y="22" width="28" height="22" fill="#fff"/><rect x="24" y="32" width="8" height="12" fill="#121418"/></svg>
+            <span><b>Aptitudes · Directivo docente</b><small>Rector, coordinador o director rural · 140 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-abo" value="abo">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#c2255c"/><circle cx="28" cy="28" r="16" fill="#fff"/><path d="M28 14 l5 14 -5 14 -5-14z" fill="#ffd23f" stroke="#121418" stroke-width="1.5"/></svg>
+            <span><b>Aptitudes · Docente orientador</b><small>Docente orientador · 140 preguntas</small></span></label>
+        </div>
+        <p class="soon">Los simulacros activos tienen la marca «Activo». 23 bancos disponibles: prueba pedagógica, directivos (rector y coordinador), 16 áreas específicas (500 preguntas cada uno) y 4 pruebas de aptitudes y competencias básicas de 140 preguntas, todas con preguntas tipo A, B, C con justificación.</p>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="illu bart" id="bArt"></div>
+          <h3 id="compTitle">Competencias evaluadas</h3>
+          <ul class="comps" id="comps"></ul>
+          <p class="load" id="loadMsg"></p>
+        </div>
+        <div class="panel">
+          <h3>4. Elija el modo</h3>
+          <div id="lockBox" class="lock hide">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="28" width="44" height="32" rx="6" fill="#ffd23f" stroke="#121418" stroke-width="4"/><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#121418" stroke-width="5"/><circle cx="32" cy="43" r="5" fill="#121418"/></svg>
+            <div><b id="lockT">Este simulacro está bloqueado</b><p>El cuadernillo completo se habilita solo cuando confirmamos su pago por Nequi y le enviamos su código de acceso.</p>
+              <button class="btn" type="button" disabled style="width:100%;margin-bottom:10px;opacity:.55;cursor:not-allowed">Resolver el simulacro · se habilita al confirmar su pago</button>
+              <div class="actions" style="margin-top:0"><button class="btn" type="button" id="buy">Comprar este simulacro</button></div></div>
+          </div>
+          <div id="modeBox">
+          <div class="seg" role="group" aria-label="Modo">
+            <button type="button" id="mSim" aria-pressed="true">Simulacro</button>
+            <button type="button" id="mPra" aria-pressed="false">Práctica</button>
+            <button type="button" id="mPre" aria-pressed="false">Presentar</button>
+          </div>
+          <p class="note" id="modeNote"></p>
+
+          <div id="optSim">
+            <div class="field"><label for="simN">Número de preguntas</label>
+              <select id="simN"><option value="30">30 preguntas</option><option value="60" selected>60 preguntas</option><option value="100">100 preguntas</option><option value="140">140 preguntas · prueba completa de aptitudes</option></select></div>
+            <label class="check"><input type="checkbox" id="simT" checked> Con tiempo límite (1,5 minutos por pregunta)</label>
+          </div>
+
+          <div id="optPra" class="hide">
+            <div class="field"><label for="praC">Competencia</label><select id="praC"></select></div>
+            <div class="field"><label for="praN">Número de preguntas</label>
+              <select id="praN"><option value="10">10 preguntas</option><option value="20" selected>20 preguntas</option><option value="50">50 preguntas</option></select></div>
+            <label class="check"><input type="checkbox" id="praE"> Solo preguntas que he respondido mal antes</label>
+          </div>
+
+          <div id="optPre" class="hide">
+            <div class="field"><label for="preC">Competencia</label><select id="preC"></select></div>
+            <div class="field"><label for="preN">Empezar en la pregunta N.º del cuadernillo</label><input type="number" id="preN" min="1" max="500" value="1"></div>
+          </div>
+
+          <div class="actions"><button class="btn" type="button" id="go">Ver la portada del cuadernillo</button><button class="btn alt hide" type="button" id="resume">Continuar intento guardado</button></div>
+          </div>
+          <h3 style="margin-top:26px">Mis últimos intentos</h3>
+          <ul class="hist" id="hist"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cat" id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Cómo compro un simulacro?</summary><p>Regístrese con su nombre y correo, elija el simulacro de su cargo y su área, consigne el valor por Nequi al 314 606 6202 y envíe el comprobante por WhatsApp al mismo número. Cuando confirmamos el pago, le enviamos su código de acceso.</p></details>
+        <details><summary>¿Qué abre mi código?</summary><p>Solo el simulacro o el paquete que compró. Por ejemplo, el paquete Docente de aula abre la Prueba pedagógica y el área que eligió; los demás simulacros siguen bloqueados.</p></details>
+        <details><summary>¿Puedo compartir mi código o el cuadernillo?</summary><p>No. El código es personal e intransferible y cada página del cuadernillo muestra el nombre y el correo de quien lo activó. Si una copia o un pantallazo circula, se identifica al titular y su código se anula sin reembolso.</p></details>
+        <details><summary>¿Puedo usarlo en el celular o en otro computador?</summary><p>Sí. El simulacro funciona en el navegador del celular, la tableta o el computador. En cada equipo nuevo escriba de nuevo su código en «Active su código».</p></details>
+        <details><summary>¿Cómo recibo mis resultados?</summary><p>Al terminar verá su puntaje, su nivel por competencia y la justificación de cada respuesta. Con el botón «Abrir mi correo con el informe» se envía el resumen a su correo, y con «Copiar informe completo» puede pegar el informe con todas las justificaciones en un mensaje.</p></details>
+        <details><summary>¿Con cuánto puntaje se aprueba la prueba?</summary><p>En las convocatorias recientes de la CNSC el mínimo aprobatorio de la prueba eliminatoria fue 60/100 para docentes y 70/100 para directivos docentes. Confírmelo en el acuerdo de su convocatoria. Cada cuadernillo lo explica junto con la meta recomendada.</p></details>
+        <details><summary>¿Es material oficial?</summary><p>No. Es material de práctica de BEXUM elaborado con base en el Manual de funciones, requisitos y competencias (Resolución MEN 003842 de 2022) y la normativa educativa colombiana. No es material oficial de la CNSC ni del ICFES.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p class="lead" style="max-width:70ch">Escríbanos para comprar su simulacro, enviar su comprobante de pago o resolver dudas.</p>
+      <div class="contact">
+        <div><span>WhatsApp</span><b>314 606 6202</b><a class="btn wa sm" href="https://wa.me/573146066202" target="_blank" rel="noopener" style="margin-top:10px">Escribir por WhatsApp</a></div>
+        <div><span>Pagos por Nequi</span><b>314 606 6202</b><p style="margin:8px 0 0">Envíe el comprobante por WhatsApp y reciba su código.</p></div>
+        <div><span>Precios</span><b>Desde $70.000</b><button class="btn sm alt" type="button" id="ctPrices" style="margin-top:10px">Ver todos los precios</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= PORTADA ======================= -->
+<main id="vCover" class="hide">
+  <section class="band desk">
+    <div class="paper" style="max-width:1040px;margin:0 auto">
+      <div class="phead"><span>Concurso de méritos docente · Colombia</span><span id="cvMode"></span></div>
+      <div class="cover">
+        <div>
+          <div class="ttl"><small>Cuadernillo de preguntas</small><b id="cvTitle"></b><span id="cvWho"></span></div>
+          <div class="boxes">
+            <div><b id="cvN"></b><span>preguntas</span></div>
+            <div><b id="cvT"></b><span id="cvTl">tiempo</span></div>
+            <div><b>A · B · C</b><span>una sola correcta</span></div>
+          </div>
+          <h3>Instrucciones</h3>
+          <ol class="inst" id="cvInst"></ol>
+          <h3>Competencias de este cuadernillo</h3>
+          <ul class="clist" id="cvComps"></ul>
+          <div class="tinfo" id="cvTest"></div>
+        </div>
+        <div>
+          <div class="illu cvart" id="cvArt"></div>
+          <p class="ribbon" id="cvCheer"></p>
+          <p class="warn"><b>Uso personal.</b> Este cuadernillo lleva su nombre y su correo como marca de agua en cada página. Está prohibido fotografiarlo, copiarlo, imprimirlo o compartir su código; si una copia circula, se identifica al titular y el código se anula.</p>
+          <div class="actions"><button class="btn" type="button" id="open">Abrir el cuadernillo</button><button class="btn alt" type="button" id="back">Volver</button></div>
+        </div>
+      </div>
+      <div class="pfoot"><span>Material de práctica. No es material oficial de la CNSC ni del ICFES.</span><span class="lic" id="cvLic">Portada</span></div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= CUADERNILLO ======================= -->
+<main id="vQuiz" class="hide">
+  <div class="bar">
+    <div class="wrap">
+      <span class="t" id="qTitle"></span>
+      <span id="qCount"></span>
+      <span class="clock" id="clock" aria-live="off"></span>
+      <button class="btn sm alt" type="button" id="full">Pantalla completa</button>
+      <button class="btn sm alt" type="button" id="finish">Terminar y calificar</button>
+      <div class="prog"><i id="progBar"></i></div>
+    </div>
+  </div>
+  <section class="band desk">
+    <div class="qlay">
+      <article class="paper">
+        <div class="phead"><span id="pTop"></span><span id="pPage"></span></div>
+        <span class="chip" id="qComp"></span>
+        <p class="qn" id="qNum"></p>
+        <div class="ctx" id="qCtx"></div>
+        <p class="stem" id="qStem" tabindex="-1"></p>
+        <div class="opts" id="qOpts"></div>
+        <div id="qFb"></div>
+        <div id="cheer"></div>
+        <div class="nav">
+          <button class="btn alt sm" type="button" id="prev">Anterior</button>
+          <button class="btn alt sm flag" type="button" id="flag" aria-pressed="false">Marcar para revisar</button>
+          <button class="btn alt sm hide" type="button" id="reveal">Mostrar respuesta</button>
+          <span class="sp"></span>
+          <button class="btn sm" type="button" id="next">Siguiente</button>
+        </div>
+        <div class="pfoot"><span id="pKeys">Atajos: teclas A, B, C para responder y flechas para moverse.</span><span id="pFoot"></span></div>
+      </article>
+      <aside class="panel side">
+        <h3>Hoja de respuestas</h3>
+        <p class="note" style="margin-top:0">Rellene la burbuja aquí o en el cuadernillo.</p>
+        <div class="sheet" id="sheet"></div>
+        <div class="legend" id="legend"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= RESULTADOS ======================= -->
+<main id="vRes" class="hide">
+  <section class="band hero">
+    <div class="wrap score">
+      <div class="medal" id="rMedal"></div>
+      <div class="big" id="rScore"></div>
+      <div>
+        <h1 id="rHead" style="font-size:clamp(28px,4vw,44px)"></h1>
+        <p class="lead" id="rSub"></p>
+        <span class="lvl" id="rLvl"></span>
+        <div class="scale"><i id="rScale"></i><em></em></div>
+        <p id="rPass"></p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Resultado por competencia</h2>
+        <div class="cbars" id="rBars"></div>
+      </div>
+      <div>
+        <h2>Qué reforzar primero</h2>
+        <div class="tips" id="rTips"></div>
+        <div class="actions">
+          <button class="btn" type="button" id="again">Nuevo intento</button>
+          <button class="btn alt" type="button" id="drill">Practicar las que fallé</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band desk">
+    <div class="wrap">
+      <h2>Revisión pregunta por pregunta</h2>
+      <div class="filters" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="no" aria-pressed="false">Incorrectas</button>
+        <button type="button" data-f="na" aria-pressed="false">Sin responder</button>
+        <button type="button" data-f="m" aria-pressed="false">Marcadas</button>
+        <button type="button" data-f="ok" aria-pressed="false">Correctas</button>
+      </div>
+      <div class="rev" id="rev"></div>
+    </div>
+  </section>
+  <section class="band" id="enviar">
+    <div class="wrap send">
+      <div>
+        <h2>Envíe sus resultados a su correo</h2>
+        <p class="lead" style="font-size:17px">Guarde el informe para analizarlo con calma: puntaje, nivel por competencia y cada pregunta que debe repasar con su justificación.</p>
+        <p id="sendTo" style="font-weight:600"></p>
+        <div class="actions">
+          <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener">Abrir mi correo con el informe</a>
+          <button class="btn alt" type="button" id="copyRep">Copiar informe completo</button>
+          <a class="btn wa" id="waRep" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button class="btn alt hide" type="button" id="dlRep">Descargar informe</button>
+        </div>
+        <p class="msg" id="sendMsg" role="status"></p>
+        <p class="small">Si su programa de correo no se abre, pulse «Copiar informe completo», abra su correo y péguelo en un mensaje dirigido a usted.</p>
+      </div>
+      <div><label for="repTxt" style="font-weight:600">Informe completo</label><textarea id="repTxt" readonly></textarea></div>
+    </div>
+  </section>
+</main>
+
+<div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="dlg">
+    <h2 id="ovT">Precios de los simulacros</h2>
+    <p>Cada simulacro trae 500 preguntas con justificación (140 en las pruebas de aptitudes), modo simulacro con tiempo, práctica por competencia, modo presentación y su informe de resultados.</p>
+    <div class="plist" id="plist"></div>
+    <p class="pay"><b>Forma de pago:</b> consigne por <b>Nequi al 314 606 6202</b> y envíe el comprobante por WhatsApp al mismo número. Le respondemos con su código de acceso.</p>
+    <p class="small">Valores en pesos colombianos: $70.000 por prueba docente, $80.000 por prueba de directivos, $90.000 pedagógica + su área y $100.000 rector + coordinador.</p>
+    <div class="actions"><a class="btn wa" id="ovWa" href="#" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a><button class="btn alt" type="button" id="ovX">Cerrar</button></div>
+  </div>
+</div>
+<div class="wm hide" id="wm" aria-hidden="true"></div>
+<div class="shield hide" id="shield" role="alert"><div><b>Contenido protegido</b><p>El cuadernillo se oculta cuando sale de esta ventana. Toque aquí o vuelva a la ventana para continuar.</p></div></div>
+<footer class="band"><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1f4bb8"/><path d="M12 9h10a7 7 0 0 1 4.5 12.4A7.5 7.5 0 0 1 22.5 31H12z" fill="#ffd23f"/><path d="M17 14h4.5a2.6 2.6 0 0 1 0 5.2H17zM17 23h5.2a2.8 2.8 0 0 1 0 5.6H17z" fill="#1f4bb8"/></svg><b>BEXUM</b></div>© 2026 BEXUM · Simulacros para el concurso de méritos docente y directivo docente en Colombia. WhatsApp y Nequi: 314 606 6202.<br>Banco de preguntas de práctica elaborado con base en el Manual de funciones, requisitos y competencias para docentes y directivos docentes (Resolución MEN 003842 de 2022) y la normativa educativa colombiana. No es material oficial de la CNSC ni del ICFES.</div></footer>
+
+<script>
+{
+const BANKS={
+  ped:{file:'data/ped.json',name:'Prueba pedagógica',who:'Docentes de aula · Todas las áreas y niveles'},
+  rec:{file:'data/rec.json',name:'Rector',who:'Directivos docentes · Cargo de rector'},
+  coo:{file:'data/coo.json',name:'Coordinador',who:'Directivos docentes · Cargo de coordinador'},
+  mat:{file:'data/mat.json',name:'Matemáticas',who:'Área específica · Docentes de básica secundaria y media'},
+  len:{file:'data/len.json',name:'Lengua castellana',who:'Área específica · Humanidades y lengua castellana'},
+  soc:{file:'data/soc.json',name:'Ciencias sociales',who:'Área específica · Ciencias sociales, historia, geografía, constitución y democracia'},
+  nat:{file:'data/nat.json',name:'Ciencias naturales',who:'Área específica · Ciencias naturales y educación ambiental'},
+  ing:{file:'data/ing.json',name:'Inglés',who:'Área específica · Humanidades: idioma extranjero, inglés'},
+  fil:{file:'data/fil.json',name:'Filosofía',who:'Área específica · Filosofía'},
+  lec:{file:'data/lec.json',name:'Lectura crítica',who:'Área específica · Lectura crítica'},
+  pre:{file:'data/pre.json',name:'Preescolar',who:'Área específica · Educación preescolar'},
+  pri:{file:'data/pri.json',name:'Básica primaria',who:'Área específica · Docentes de básica primaria'},
+  efi:{file:'data/efi.json',name:'Educación física',who:'Área específica · Educación física, recreación y deportes'},
+  art:{file:'data/art.json',name:'Educación artística',who:'Área específica · Educación artística y cultural'},
+  tec:{file:'data/tec.json',name:'Tecnología e informática',who:'Área específica · Tecnología e informática'},
+  rel:{file:'data/rel.json',name:'Educación religiosa',who:'Área específica · Educación religiosa escolar'},
+  eti:{file:'data/eti.json',name:'Ética y valores',who:'Área específica · Educación ética y valores humanos'},
+  ori:{file:'data/ori.json',name:'Docente orientador',who:'Área específica · Orientación escolar'},
+  apo:{file:'data/apo.json',name:'Docente de apoyo pedagógico',who:'Área específica · Educación inclusiva y apoyo pedagógico'},
+  abm:{file:'data/abm.json',name:"Aptitudes · Matemáticas",who:"Prueba de aptitudes y competencias básicas · Docente de matemáticas de básica secundaria y media"},
+  abp:{file:'data/abp.json',name:"Aptitudes · Básica primaria",who:"Prueba de aptitudes y competencias básicas · Docente de básica primaria"},
+  abd:{file:'data/abd.json',name:"Aptitudes · Directivo docente",who:"Prueba de aptitudes y competencias básicas · Rector, coordinador o director rural"},
+  abo:{file:'data/abo.json',name:"Aptitudes · Docente orientador",who:"Prueba de aptitudes y competencias básicas · Docente orientador"}
+};
+const DESC={
+ 'Desarrollo infantil y dimensiones del desarrollo':['Comprende el desarrollo integral del niño en sus dimensiones corporal, cognitiva, comunicativa, socioafectiva, ética, estética y espiritual, y los hitos esperados en la primera infancia.','Repase Piaget, Vygotsky, Erikson y Bowlby, las dimensiones de los lineamientos de preescolar (1998) y la Ley 1804 de 2016 (De Cero a Siempre).'],
+ 'Lenguaje, comunicación y literatura en la primera infancia':['Promueve la oralidad, la exploración del lenguaje escrito y el disfrute de la literatura infantil desde los primeros años.','Estudie el documento 23 (Literatura en la educación inicial), la lectura en voz alta, la escritura emergente y el papel del juego simbólico en el lenguaje.'],
+ 'Pensamiento lógico-matemático y exploración del medio':['Favorece la construcción del número, la clasificación, la seriación, las nociones espaciales y la indagación del entorno natural y social.','Repase las nociones prenuméricas de Piaget, el conteo, la exploración del medio (documento 24) y las preguntas que despiertan curiosidad científica.'],
+ 'Actividades rectoras: juego, arte y experiencias pedagógicas':['Reconoce el juego, el arte, la literatura y la exploración del medio como actividades rectoras que orientan las experiencias en la educación inicial.','Lea los documentos 21 a 24 de la serie de orientaciones pedagógicas del MEN y piense ejemplos concretos de experiencias para cada actividad rectora.'],
+ 'Planeación, evaluación y transiciones en la educación inicial':['Planea experiencias pertinentes, observa y valora el desarrollo de forma cualitativa y acompaña los tránsitos del hogar al jardín y a la escuela.','Repase el documento 25 (seguimiento al desarrollo), los DBA de transición, el Decreto 2247 de 1997 y las estrategias de tránsito armónico.'],
+ 'Inclusión, familia y entornos protectores en la primera infancia':['Garantiza la participación de todos los niños, trabaja con las familias y activa rutas de protección ante vulneraciones de derechos.','Repase el Decreto 1421 de 2017, la Ley 1098 de 2006, las señales de alerta de maltrato y las estrategias de vínculo con las familias.'],
+ 'Lenguaje y comunicación en la básica primaria':['Enseña la lectura, la escritura y la oralidad con sentido, a partir de diversos tipos de texto y situaciones comunicativas reales.','Repase los EBC y DBA de lenguaje de 1.º a 5.º, el enfoque de alfabetización inicial y las estrategias de comprensión antes, durante y después de leer.'],
+ 'Pensamiento matemático en la básica primaria':['Desarrolla los pensamientos numérico, espacial, métrico, aleatorio y variacional mediante la resolución de problemas.','Practique problemas con fracciones, sistema decimal, perímetro y área, tablas y gráficos, y revise los procesos generales de los lineamientos de matemáticas.'],
+ 'Ciencias naturales y educación ambiental en la básica primaria':['Promueve la indagación, la observación y la explicación de fenómenos de los seres vivos, la materia, la energía y el ambiente.','Repase los EBC de ciencias de 1.º a 5.º, el ciclo de indagación y el PRAE (Decreto 1743 de 1994).'],
+ 'Ciencias sociales y formación ciudadana en la básica primaria':['Favorece la comprensión del entorno social, histórico y geográfico y el desarrollo de competencias ciudadanas.','Repase los EBC de sociales, la Ley 1874 de 2017 (historia de Colombia), la Guía 6 de competencias ciudadanas y la Cátedra de la Paz.'],
+ 'Planeación, didáctica y evaluación en la básica primaria':['Diseña secuencias didácticas, maneja aulas multigrado y evalúa de manera formativa según el SIEE.','Repase el Decreto 1290 de 2009, la evaluación formativa, Escuela Nueva y la planeación por proyectos y secuencias.'],
+ 'Áreas complementarias en primaria: artística, educación física, tecnología, ética e inglés':['Integra las áreas obligatorias complementarias con enfoque interdisciplinar y pertinente para la edad.','Repase los artículos 23 y 31 de la Ley 115, las orientaciones de cada área y el currículo sugerido de inglés para primaria.'],
+ 'Competencia motriz y desarrollo de las habilidades motrices':['Comprende el desarrollo de los patrones básicos de movimiento, las capacidades perceptivo-motrices y las habilidades motrices específicas.','Repase las fases del desarrollo motor (Gallahue), la coordinación, el equilibrio, el esquema corporal y la lateralidad.'],
+ 'Competencia expresiva corporal':['Promueve el cuerpo como medio de expresión, comunicación y creación mediante el ritmo, la danza, el juego dramático y la expresión gestual.','Repase la Guía 15 del MEN (Orientaciones pedagógicas de educación física) y ejemplos de actividades de expresión corporal por grados.'],
+ 'Competencia axiológica corporal, salud y estilos de vida saludables':['Fomenta el cuidado de sí, la valoración del cuerpo, los hábitos saludables y la convivencia en la práctica motriz.','Estudie las recomendaciones de la OMS sobre actividad física, la prevención del sedentarismo y la ética del juego limpio.'],
+ 'Deporte escolar, recreación, lúdica y uso del tiempo libre':['Organiza el deporte formativo, los juegos predeportivos, la recreación y el aprovechamiento del tiempo libre con enfoque educativo.','Repase la Ley 181 de 1995, los Juegos Intercolegiados, los principios del deporte formativo y la diferencia entre lúdica, juego y recreación.'],
+ 'Didáctica, planeación y evaluación de la educación física':['Planea clases con objetivos claros, estilos de enseñanza pertinentes y evaluación formativa de los desempeños motrices.','Repase los estilos de enseñanza de Mosston, la estructura de la clase y la evaluación con rúbricas y listas de cotejo.'],
+ 'Fundamentos biológicos, entrenamiento y marco normativo de la educación física':['Aplica conocimientos de fisiología del ejercicio, capacidades físicas y principios del entrenamiento, dentro del marco legal del área.','Repase las capacidades condicionales, los sistemas energéticos, el principio de progresión y sobrecarga, la Ley 115 y la Ley 181 de 1995.'],
+ 'Sensibilidad':['Desarrolla la capacidad de percibir, afectarse y expresar experiencias sensibles a través de los lenguajes artísticos.','Estudie las Orientaciones pedagógicas para la educación artística (Documento 16 del MEN) y ejemplos de experiencias sensoriales en el aula.'],
+ 'Apreciación estética':['Interpreta, analiza y valora obras y manifestaciones artísticas y culturales con criterios fundamentados.','Repase los elementos de análisis de una obra, los periodos de la historia del arte y el patrimonio cultural colombiano.'],
+ 'Comunicación y producción artística':['Crea, produce y comunica ideas y emociones mediante procesos artísticos, desde la exploración hasta la socialización de la obra.','Practique la descripción de procesos creativos y repase el papel del boceto, el ensayo, la muestra y la retroalimentación.'],
+ 'Artes plásticas y visuales: lenguaje, técnicas e historia':['Domina los elementos del lenguaje visual, las técnicas gráficas y pictóricas y los referentes históricos del arte.','Repase color, forma, composición, perspectiva, técnicas (acuarela, grabado, collage) y los artistas colombianos más representativos.'],
+ 'Música, danza y teatro: elementos y prácticas':['Conoce los elementos de la música, la danza y el teatro, y orienta prácticas escolares en estos lenguajes.','Repase ritmo, melodía, armonía, ritmos tradicionales colombianos, elementos de la puesta en escena y el juego dramático.'],
+ 'Didáctica, evaluación y gestión cultural de la educación artística':['Planea, evalúa y gestiona proyectos artísticos y culturales en la escuela y su relación con la comunidad.','Repase la evaluación por procesos en artes, el portafolio, la Ley 397 de 1997 (Cultura) y la gestión de proyectos culturales escolares.'],
+ 'Naturaleza y evolución de la tecnología':['Comprende qué es la tecnología, su diferencia con la técnica y la ciencia, y su evolución histórica.','Repase la Guía 30 del MEN (Ser competente en tecnología) y ejemplos de artefactos, procesos y sistemas.'],
+ 'Apropiación y uso de la tecnología':['Usa artefactos, procesos y sistemas tecnológicos de forma segura, eficiente y responsable.','Repase las normas de seguridad, el uso de herramientas, la lectura de manuales y la ciudadanía digital.'],
+ 'Solución de problemas con tecnología':['Identifica problemas, propone soluciones, diseña, construye prototipos y evalúa resultados mediante procesos de diseño.','Practique las fases del proceso de diseño y el análisis de objetos tecnológicos (forma, función, estructura).'],
+ 'Tecnología y sociedad':['Analiza los impactos sociales, éticos y ambientales de la tecnología y la participación ciudadana en decisiones tecnológicas.','Repase el enfoque CTS, la obsolescencia programada, la economía circular y los riesgos digitales.'],
+ 'Informática, pensamiento computacional y programación':['Aplica el pensamiento computacional (descomposición, patrones, abstracción, algoritmos) y fundamentos de programación.','Practique algoritmos, diagramas de flujo, variables, condicionales y ciclos, y repase hardware, software y redes.'],
+ 'Electricidad, electrónica y didáctica del área de tecnología':['Comprende circuitos eléctricos y electrónicos básicos y planea la enseñanza del área con proyectos y evaluación formativa.','Repase la Ley de Ohm, circuitos en serie y paralelo, componentes electrónicos y el aprendizaje basado en proyectos.'],
+ 'Saber comprender: experiencia religiosa y Sagrada Escritura':['Comprende la experiencia religiosa y los textos bíblicos en su contexto histórico, literario y teológico.','Repase la estructura de la Biblia, los géneros literarios y los métodos de interpretación, y los estándares de ERE.'],
+ 'Saber dar razón de la fe':['Argumenta y explica los fundamentos de la fe de manera razonable y en diálogo con otras posturas.','Repase el Credo, los sacramentos, la relación fe-razón y los conceptos teológicos fundamentales.'],
+ 'Saber integrar fe y vida':['Relaciona la fe con la vida personal, el proyecto de vida y las decisiones morales.','Repase los ejes por grado de los estándares de ERE y ejemplos de integración de valores en la vida cotidiana.'],
+ 'Saber aplicar a la realidad':['Aplica los principios religiosos y éticos al análisis de problemas sociales y a la transformación de la realidad.','Repase la doctrina social de la Iglesia, la dignidad humana, el bien común y la solidaridad.'],
+ 'Fenómeno religioso, historia de las religiones y diálogo interreligioso':['Conoce el fenómeno religioso, las grandes religiones y promueve el diálogo interreligioso y la libertad de cultos.','Repase las características del judaísmo, cristianismo, islam, hinduismo y budismo, y el artículo 19 de la Constitución.'],
+ 'Didáctica, evaluación y marco normativo de la Educación Religiosa Escolar':['Planea y evalúa la ERE respetando la libertad religiosa y el marco legal colombiano.','Repase la Ley 133 de 1994, la Directiva 002 de 2004, el artículo 23 de la Ley 115 y la jurisprudencia sobre ERE.'],
+ 'Fundamentos filosóficos de la ética y la moral':['Distingue ética y moral y comprende las principales teorías éticas: virtud, deber, utilidad, discurso y cuidado.','Repase Aristóteles, Kant, Mill, Habermas, Cortina y Gilligan, con un ejemplo de cada teoría aplicado a un dilema.'],
+ 'Desarrollo moral y formación de la conciencia':['Comprende cómo se desarrolla el juicio moral y cómo la escuela favorece la autonomía, la empatía y la conciencia moral.','Repase Piaget, Kohlberg, Gilligan, Hoffman y el modelo de cuatro componentes de Rest.'],
+ 'Convivencia y paz':['Promueve la resolución pacífica de conflictos, la prevención de la violencia escolar y la cultura de paz.','Repase la Ley 1620 de 2013, el Decreto 1965 (situaciones tipo I, II y III), la Cátedra de la Paz y la mediación escolar.'],
+ 'Participación y responsabilidad democrática':['Fomenta la participación en el gobierno escolar y el conocimiento de los mecanismos democráticos.','Repase el gobierno escolar (Decreto 1860), los mecanismos de participación (art. 103 de la Constitución) y la escalera de Hart.'],
+ 'Pluralidad, identidad y valoración de las diferencias':['Promueve el reconocimiento de la diversidad, la identidad y el rechazo de la discriminación.','Repase los artículos 7 y 13 de la Constitución, la Ley 1482 de 2011, la interculturalidad y la teoría del reconocimiento.'],
+ 'Didáctica, evaluación y marco normativo de la educación ética':['Planea y evalúa la formación ética con estrategias como dilemas, casos, juego de roles y comunidades de indagación.','Repase los Lineamientos de ética (1998), la Guía 6, el artículo 25 de la Ley 115 y la evaluación formativa en ética.'],
+ 'Fundamentos de la orientación escolar y rol del docente orientador':['Comprende los principios, modelos y funciones de la orientación escolar y su ética profesional.','Repase los principios de prevención, desarrollo e intervención social, los modelos clínico, de programas y de consulta, y los límites del secreto profesional.'],
+ 'Desarrollo humano, socioemocional y salud mental escolar':['Identifica señales de riesgo en salud mental y promueve el bienestar socioemocional de los estudiantes.','Repase Erikson, las competencias emocionales (Bisquerra, CASEL), las señales de alerta de conducta suicida y los primeros auxilios psicológicos.'],
+ 'Convivencia escolar, Ruta de Atención Integral y protección de derechos':['Activa los protocolos de la Ruta de Atención Integral y articula con las autoridades de protección.','Repase la Ley 1620, el Decreto 1965, la Ley 1098, la Ley 1146 de 2007 y las entidades del sistema de protección.'],
+ 'Orientación vocacional, socio-ocupacional y proyecto de vida':['Acompaña a los estudiantes en el autoconocimiento, la exploración de opciones y la construcción de su proyecto de vida.','Repase Holland (RIASEC), Super, Krumboltz, Savickas y los lineamientos de orientación socio-ocupacional del MEN.'],
+ 'Educación para la sexualidad, prevención de riesgos psicosociales y promoción de la salud':['Diseña acciones de educación sexual integral, prevención del consumo de sustancias y promoción de la salud.','Repase el PESCC, los niveles de prevención (universal, selectiva, indicada), la Ley 1566 de 2012 y la estrategia LIVE LIFE de la OMS.'],
+ 'Familia, comunidad, inclusión y trabajo en red':['Fortalece la alianza familia-escuela, apoya la inclusión y articula redes intersectoriales.','Repase la Ley 2025 de 2020, los estilos parentales, el genograma y el ecomapa, el Decreto 1421 y el mapeo de actores.'],
+ 'Marco normativo y conceptual de la educación inclusiva':['Conoce la normativa nacional e internacional de la educación inclusiva y el modelo social de la discapacidad.','Repase la CDPD (Ley 1346 de 2009), la Ley 1618 de 2013, el Decreto 1421 de 2017 y la Observación General n.º 4.'],
+ 'Valoración pedagógica y Plan Individual de Ajustes Razonables (PIAR)':['Realiza la valoración pedagógica y elabora, junto con los docentes y la familia, el PIAR y el informe anual.','Repase los componentes del PIAR, el acta de acuerdo, la historia escolar y el enfoque de barreras para el aprendizaje.'],
+ 'Diseño Universal para el Aprendizaje y ajustes razonables en el aula':['Planea con DUA y diseña ajustes razonables de acceso, metodología, tiempo y evaluación.','Repase los tres principios del DUA, las pautas de CAST, los tipos de co-enseñanza y la diferencia entre DUA y ajustes razonables.'],
+ 'Atención educativa según categorías de discapacidad':['Orienta estrategias pertinentes para estudiantes con discapacidad auditiva, visual, física, intelectual, psicosocial, TEA y múltiple.','Repase la oferta bilingüe bicultural para sordos, el Braille y la orientación y movilidad, el modelo de apoyos de la AAIDD y TEACCH.'],
+ 'Comunicación aumentativa y alternativa, tecnologías de apoyo y accesibilidad':['Selecciona y promueve sistemas de CAA, tecnologías de apoyo y medidas de accesibilidad física, comunicativa y digital.','Repase PECS, ARASAAC, los métodos de acceso, el modelo SETT y los principios de las WCAG.'],
+ 'Evaluación, flexibilización curricular, familias y gestión institucional inclusiva':['Ajusta la evaluación y la promoción, trabaja con las familias y lidera la gestión institucional inclusiva.','Repase el SIEE inclusivo, el Decreto 1290, el Índice de Inclusión, la Guía 34 y las estrategias de permanencia.'],
+ 'Identificar y entender los contenidos locales de un texto':['Comprende el significado de palabras, expresiones y oraciones en contexto, e identifica la información explícita: datos, hechos, personajes, secuencias y relaciones entre enunciados.','Lea despacio el enunciado y vuelva al texto antes de elegir. Subraye cifras, fechas, negaciones y excepciones (salvo, excepto, solo), que suelen marcar la diferencia entre las opciones.'],
+ 'Comprender cómo se articulan las partes de un texto para darle un sentido global':['Reconoce la idea global, la estructura del texto, la función de cada parte y los conectores, y hace inferencias a partir de pistas textuales.','Pregúntese qué hace cada párrafo (introduce, explica, ejemplifica, concluye) y qué relación marcan los conectores (sin embargo, por eso, así). Una buena inferencia se apoya en pistas del texto, no en suposiciones.'],
+ 'Reflexionar a partir de un texto y evaluar su contenido':['Evalúa la validez de los argumentos, la confiabilidad de las fuentes, la intención del autor, los sesgos y falacias, y relaciona el texto con otros textos y contextos.','Repase las falacias más comunes (ad hominem, falso dilema, generalización apresurada, pendiente resbaladiza, apelación a la mayoría) y pregúntese siempre quién habla, con qué interés y con qué evidencia.'],
+ 'Didáctica y evaluación de la lectura crítica':['Planea, enseña y evalúa la comprensión lectora en sus niveles literal, inferencial y crítico, con estrategias antes, durante y después de la lectura.','Revise los EBC de lenguaje, el marco de lectura crítica de Saber 11, las estrategias de Solé (predicción, monitoreo, metacognición), el DUA y la retroalimentación formativa.'],
+ 'Dominio curricular y planeación de la enseñanza':['Conoce el PEI, los EBC, los DBA y los lineamientos, y planea la enseñanza con metas claras, secuencia y alineación con la evaluación.','Repase la Ley 115 (arts. 23, 31, 77-79), el Decreto 1860, los EBC y DBA de su área, y el diseño inverso: metas, evidencias y actividades.'],
+ 'Pedagogía y didáctica':['Selecciona estrategias de enseñanza pertinentes, como indagación, ABP, aprendizaje cooperativo y andamiaje, según los modelos pedagógicos y el contexto.','Revise los modelos pedagógicos (tradicional, conductista, desarrollista, social), a Vygotsky, Ausubel, Piaget, Bruner y Freire, y la didáctica específica de su área.'],
+ 'Evaluación del aprendizaje':['Evalúa de forma formativa y sumativa según el Decreto 1290, diseña instrumentos válidos y usa los resultados para mejorar.','Domine el Decreto 1290 (SIEE, escala, promoción, reclamaciones), la retroalimentación efectiva, las rúbricas y los marcos de referencia del ICFES.'],
+ 'Ambiente de aula, convivencia y formación integral':['Construye ambientes de aula seguros y aplica la Ley 1620 y el Decreto 1965: situaciones tipo I, II y III, rutas y debido proceso.','Memorice los tipos de situación y sus protocolos, la conformación del comité escolar de convivencia y los componentes de la ruta: promoción, prevención, atención y seguimiento.'],
+ 'Inclusión, diversidad y atención diferencial':['Garantiza la educación inclusiva (Decreto 1421, PIAR, DUA, ajustes razonables), la etnoeducación y el enfoque diferencial.','Estudie el Decreto 1421 (PIAR, ajustes razonables, docente de apoyo), los principios del DUA, el Decreto 804 de etnoeducación y la atención a migrantes y víctimas.'],
+ 'Gestión comunitaria, normativa y ética profesional docente':['Se relaciona con familias y comunidad, conoce el Decreto 1278 (escalafón, evaluación, período de prueba) y actúa con ética profesional.','Revise el Decreto 1278 (grados, niveles, evaluación anual, período de prueba), el Decreto 1286 (padres de familia), el gobierno escolar y la Guía 34.'],
+ 'Gestión directiva (planeación, organización y ejecución)':['Lidera el direccionamiento estratégico, el gobierno escolar, la autoevaluación y el plan de mejoramiento institucional.','Estudie la Guía 34 (ruta de mejoramiento y escala de valoración), el Decreto 1860 (consejos y gobierno escolar), el art. 10 de la Ley 715 y la Ley 1620 en lo que toca al rector.'],
+ 'Gestión académica (pedagógica, didáctica e innovación)':['Orienta el currículo, acompaña las prácticas de aula, usa los resultados de evaluación y promueve la innovación pedagógica.','Repase los procesos de la gestión académica de la Guía 34, el acompañamiento y la observación de clase, el Decreto 1290 y el uso pedagógico de las pruebas Saber.'],
+ 'Gestión administrativa y financiera (recursos y talento humano)':['Administra el fondo de servicios educativos, la contratación, los bienes, la matrícula y el talento humano conforme a la ley.','Domine los Fondos de Servicios Educativos (Decreto 4791), la gratuidad (Decreto 4807), el SIMAT, las situaciones administrativas y los principios de la contratación.'],
+ 'Gestión comunitaria (comunicación institucional e interacción con el entorno)':['Fortalece la participación de familias y estudiantes, la proyección a la comunidad, la prevención de riesgos y la rendición de cuentas.','Revise el Decreto 1286 (consejo y asociación de padres), la Ley 2025 de 2020 (escuelas de padres), los entornos escolares protectores y la articulación intersectorial.'],
+ 'Gestión directiva y liderazgo del coordinador':['Apoya al rector en la planeación y ejecución, lidera equipos docentes y organiza la jornada con base en el PMI.','Repase las funciones del coordinador en el Decreto 1278, el trabajo con el consejo académico y el comité de convivencia, y el liderazgo pedagógico y distribuido.'],
+ 'Gestión académica: coordinación curricular y seguimiento al aprendizaje':['Acompaña la planeación y la evaluación, hace seguimiento académico, organiza las comisiones de evaluación y orienta los planes de apoyo.','Domine el SIEE y el Decreto 1290, la observación de clase con retroalimentación formativa, las alertas tempranas y el uso de datos de aprendizaje.'],
+ 'Convivencia escolar y formación ciudadana':['Gestiona la convivencia con la Ley 1620: protocolos por tipo de situación, debido proceso, mediación y prácticas restaurativas.','Estudie a fondo los arts. 40 a 44 del Decreto 1965, el debido proceso escolar, la no revictimización y la jurisprudencia constitucional sobre manuales de convivencia.'],
+ 'Gestión administrativa: organización escolar, recursos y talento humano':['Organiza horarios, reemplazos, espacios, recursos y novedades de personal para garantizar la continuidad del servicio.','Repase el Decreto 1850 (jornada y asignación académica), el reporte de novedades, los planes de contingencia y la gestión del riesgo escolar.'],
+ 'Pensamiento numérico y sistemas numéricos':['Comprende los sistemas numéricos (naturales, enteros, racionales, reales), el valor posicional, la divisibilidad, la proporcionalidad y los porcentajes.','Repase fracciones y sus significados, decimales periódicos, potencias y raíces, MCD y mcm, porcentajes sucesivos y los errores típicos de los estudiantes con números.'],
+ 'Pensamiento espacial y sistemas geométricos':['Domina las propiedades de figuras y cuerpos, la semejanza, Pitágoras, las transformaciones, la trigonometría y la geometría analítica.','Estudie ángulos en polígonos y circunferencias, criterios de congruencia y semejanza, isometrías, cónicas, leyes de senos y cosenos, y los niveles de Van Hiele.'],
+ 'Pensamiento métrico y sistemas de medidas':['Calcula perímetros, áreas y volúmenes, convierte unidades y comprende la construcción del concepto de medida.','Repase fórmulas de áreas y volúmenes, conversión de unidades cuadradas y cúbicas, el efecto de escalar figuras (k² y k³) y la secuencia didáctica de la medida.'],
+ 'Pensamiento aleatorio y sistemas de datos':['Organiza e interpreta datos, usa medidas de tendencia central y dispersión, y calcula probabilidades y conteos.','Domine media, mediana y moda, desviación estándar, tipos de gráficos y variables, muestreo, regla de Laplace, probabilidad condicional y combinatoria.'],
+ 'Pensamiento variacional y sistemas algebraicos y analíticos':['Modela la variación con expresiones algebraicas, ecuaciones y funciones, y usa nociones de límite, derivada e integral.','Repase factorización, ecuaciones e inecuaciones, funciones lineal, cuadrática, exponencial y logarítmica, transformaciones de gráficas, derivadas y optimización.'],
+ 'Didáctica y evaluación de las matemáticas':['Planea, enseña y evalúa según los Lineamientos, los Estándares y los DBA, con base en la investigación en educación matemática.','Estudie los cinco procesos y pensamientos de los Estándares, Pólya, Brousseau, Duval, Vergnaud, Van Hiele y la evaluación formativa con el marco de las pruebas Saber.'],
+ 'Comprensión e interpretación textual':['Comprende textos continuos y discontinuos en los niveles literal, inferencial y crítico; reconoce intenciones, argumentos, falacias y mecanismos de cohesión.','Repase los niveles de lectura, conectores y sus relaciones, tipos de texto, macrorreglas de Van Dijk, falacias argumentativas, figuras de sentido y estrategias de Isabel Solé.'],
+ 'Producción textual':['Planea, escribe y revisa textos adecuados, coherentes y cohesionados, con uso correcto de la norma y respeto por la autoría.','Domine el proceso de escritura (Flower y Hayes), las propiedades textuales, la estructura de los géneros, la puntuación, el dequeísmo, la citación APA y los niveles de Ferreiro y Teberosky.'],
+ 'Literatura':['Conoce géneros, recursos y movimientos de la literatura universal, latinoamericana y colombiana, y promueve la educación literaria.','Repase métrica y figuras literarias, tipos de narrador y manejo del tiempo, el Siglo de Oro, el modernismo, el boom, la literatura colombiana y la afrocolombiana e indígena.'],
+ 'Lingüística, gramática y uso de la lengua':['Maneja conceptos de lingüística, morfosintaxis, semántica, pragmática, ortografía y variación del español.','Estudie Saussure, Jakobson, Hymes, Austin y Grice; las funciones sintácticas, las oraciones compuestas, las reglas de acentuación y la diversidad lingüística de Colombia.'],
+ 'Medios de comunicación, otros sistemas simbólicos y ética de la comunicación':['Analiza críticamente medios y textos multimodales, interpreta otros sistemas simbólicos y promueve una comunicación ética y respetuosa.','Repase géneros periodísticos, lenguaje audiovisual, verificación de información, publicidad, derechos de autor, libertad de expresión y lengua de señas colombiana.'],
+ 'Didáctica y evaluación del lenguaje':['Planea y evalúa la enseñanza del lenguaje según los Lineamientos, los Estándares y los DBA, con estrategias para formar lectores y escritores.','Estudie los cinco ejes de los Lineamientos, los factores de los Estándares, Lerner, Camps, Carlino, Chambers, Freire, las secuencias didácticas y la evaluación formativa.'],
+ 'Historia universal y de América':['Explica procesos históricos del mundo y de América (antigüedad, conquista, revoluciones, guerras mundiales, Guerra Fría) y sus causas y consecuencias.','Ordene los procesos en una línea de tiempo y para cada uno pregúntese por causas, actores y consecuencias, no solo por fechas.'],
+ 'Historia de Colombia':['Comprende la historia de Colombia desde las sociedades prehispánicas hasta el conflicto armado, la Constitución de 1991 y el Acuerdo de Paz.','Repase por periodos (prehispánico, Colonia, Independencia, siglo XIX, siglo XX, 1991 en adelante) y relacione cada hecho con su contexto.'],
+ 'Geografía y relaciones espaciales y ambientales':['Analiza el espacio geográfico colombiano y mundial, la cartografía, la población, los ecosistemas y la gestión del riesgo y del territorio.','Practique con mapas y escalas, repase regiones naturales, pisos térmicos y ecosistemas estratégicos, y normas como la Ley 1523 de 2012.'],
+ 'Constitución, democracia y relaciones ético-políticas':['Conoce la Constitución de 1991, la estructura del Estado, los derechos y sus mecanismos de protección y participación, y las competencias ciudadanas.','Distinga bien tutela, acción popular y de cumplimiento, y los mecanismos de participación del artículo 103; repase el gobierno escolar.'],
+ 'Economía, pensamiento social y métodos de las ciencias sociales':['Usa conceptos económicos, teorías sociales clásicas y métodos de investigación de las ciencias sociales para analizar problemas.','Relacione cada autor (Smith, Marx, Keynes, Weber, Durkheim, Fals Borda) con su idea central y practique la lectura de gráficos y datos.'],
+ 'Didáctica y evaluación de las ciencias sociales':['Planea y evalúa la enseñanza de las ciencias sociales según los Lineamientos, los Estándares, los DBA y las pruebas Saber.','Repase los ejes generadores y las preguntas problematizadoras, las tres columnas de los Estándares y las competencias de Saber 11 en Sociales y ciudadanas.'],
+ 'Entorno vivo: biología y ecología':['Explica la célula, la genética, la evolución, los sistemas del cuerpo humano, las plantas y las relaciones en los ecosistemas.','Repase la teoría celular, los cruces de Mendel, la selección natural, las cadenas tróficas y los ciclos biogeoquímicos con ejemplos colombianos.'],
+ 'Entorno físico: química':['Comprende la materia, la estructura atómica, la tabla periódica, los enlaces, las reacciones, la estequiometría, las soluciones y los gases.','Practique cálculos de moles, concentraciones y leyes de los gases, y repase pH, tipos de reacciones y normas de seguridad.'],
+ 'Entorno físico: física':['Aplica conceptos de cinemática, dinámica, energía, fluidos, calor, ondas, óptica y electricidad para explicar fenómenos.','Resuelva problemas con las leyes de Newton, la conservación de la energía y la ley de Ohm, y cuide siempre las unidades.'],
+ 'Ciencia, tecnología, sociedad y ambiente':['Analiza las relaciones entre ciencia, tecnología, sociedad y ambiente: cambio climático, residuos, salud, astronomía, ciencias de la Tierra y bioética.','Relacione cada problema ambiental o tecnológico con sus causas, impactos y decisiones ciudadanas; repase normas como la separación de residuos.'],
+ 'Indagación y pensamiento científico':['Plantea preguntas e hipótesis, diseña experimentos con variables controladas, analiza datos y gráficas y construye conclusiones con evidencia.','Identifique siempre la variable independiente, la dependiente y las controladas, y distinga correlación de causalidad.'],
+ 'Didáctica y evaluación de las ciencias naturales':['Planea y evalúa la enseñanza de las ciencias según los Lineamientos, los Estándares, los DBA, las pruebas Saber y la educación ambiental (PRAE).','Repase las tres columnas de los Estándares, las competencias de Saber 11 en ciencias, la indagación, el ciclo 5E y el cambio conceptual.'],
+ 'Grammar and vocabulary (linguistic competence)':['Usa con precisión los tiempos verbales, condicionales, voz pasiva, estilo indirecto, modales, relativos, preposiciones, phrasal verbs y colocaciones.','Repase los contrastes que más se confunden (pasado simple frente a presente perfecto, for/since, much/many) y los falsos cognados.'],
+ 'Reading comprehension':['Comprende textos cortos y auténticos en inglés: idea principal, detalles, inferencias, referencias, propósito del autor y vocabulario en contexto.','Lea primero la pregunta, luego busque la evidencia en el texto; cuide los conectores (however, therefore, although).'],
+ 'Communicative, pragmatic and sociolinguistic competence':['Usa el inglés de forma adecuada al contexto: funciones comunicativas, registro, cortesía, géneros textuales y competencia intercultural.','Practique expresiones para pedir, invitar, rechazar y disculparse, y repase los modelos de Hymes, Canale y Swain, y Byram.'],
+ 'Phonology, pronunciation and language awareness':['Conoce el sistema fonológico del inglés (acento, entonación, habla conectada, IPA) y conceptos de morfología, sintaxis, semántica y pragmática.','Repase la pronunciación de -ed y -s, los pares mínimos y las dificultades típicas de los hispanohablantes.'],
+ 'ELT methodology and second language acquisition':['Conoce los métodos y enfoques de enseñanza del inglés (CLT, TBLT, CLIL, TPR) y las teorías de adquisición (Krashen, Swain, Long, Vygotsky, Cummins).','Asocie cada autor con su hipótesis y cada método con una actividad típica de aula.'],
+ 'Curriculum, national policy and assessment':['Conoce el MCER, la Guía 22, los DBA y el Currículo Sugerido de Inglés, la política de bilingüismo y los principios de evaluación de lenguas.','Memorice los niveles por grado de la Guía 22 y los conceptos de validez, confiabilidad y efecto de retorno (washback).'],
+ 'Filosofía antigua y medieval':['Comprende el pensamiento de los presocráticos, Sócrates, Platón, Aristóteles, las escuelas helenísticas y la filosofía medieval (Agustín, Tomás, Ockham).','Asocie cada autor con su problema central y su concepto clave (arjé, Ideas, hilemorfismo, ataraxia, cinco vías).'],
+ 'Filosofía moderna y contemporánea':['Explica el racionalismo, el empirismo, Kant, Hegel, Marx, Nietzsche, el existencialismo, la fenomenología, la teoría crítica y el pensamiento latinoamericano.','Construya una línea de tiempo con las preguntas que cada corriente intenta responder y sus críticas a la anterior.'],
+ 'Lógica y argumentación':['Distingue argumentos deductivos, inductivos y abductivos, evalúa validez y verdad, maneja la lógica proposicional y reconoce falacias.','Practique tablas de verdad, modus ponens y modus tollens, y aprenda a reconocer las falacias más frecuentes en textos reales.'],
+ 'Ética y filosofía política':['Analiza las éticas de virtudes, deontológicas y utilitaristas, el contrato social, las teorías de la justicia y problemas éticos actuales.','Aplique cada teoría a un mismo caso (por ejemplo, mentir o copiar) para ver cómo cambia la respuesta.'],
+ 'Teoría del conocimiento, metafísica y estética':['Comprende los problemas del conocimiento y la verdad, el ser y la mente, la filosofía de la ciencia, del lenguaje y la estética.','Repase las teorías de la verdad, los juicios analíticos y sintéticos, Popper y Kuhn, y las teorías del arte desde Platón hasta Benjamin.'],
+ 'Didáctica y evaluación de la filosofía':['Planea y evalúa la enseñanza de la filosofía según las Orientaciones del MEN (competencias crítica, dialógica y creativa) y la lectura crítica de Saber 11.','Repase Filosofía para Niños, la comunidad de indagación, el seminario socrático y cómo evaluar ensayos y debates con rúbricas.'],
+ 'Gestión comunitaria: familias, estudiantes y entorno':['Comunica y articula con familias, estudiantes y entidades del entorno, con enfoque de corresponsabilidad e inclusión.','Revise los derechos y deberes de los padres (Decreto 1286), la escuela de padres (Ley 2025), las rutas con ICBF y comisarías, y la comunicación accesible.'],
+ "Lectura crítica":["Comprende textos continuos y discontinuos: identifica la tesis, la función de los ejemplos y conectores, hace inferencias y evalúa argumentos.", "Lea primero el texto completo, luego la pregunta, y busque en el texto la evidencia de cada opción antes de elegir."],
+ "Razonamiento cuantitativo":["Resuelve problemas con porcentajes, proporciones, promedios, probabilidad, áreas, volúmenes, ecuaciones e interpretación de datos.", "Practique porcentajes sucesivos, proporcionalidad directa e inversa, media y mediana, conteo y probabilidad, y verifique siempre las unidades."],
+ "Competencias blandas: liderazgo, ética, trabajo en equipo y ciudadanía":["Elige la actuación más ética, dialogante y responsable ante situaciones con colegas, estudiantes y familias.", "Prefiera el diálogo directo, el debido proceso, la protección de los estudiantes y las vías institucionales; descarte las respuestas que imponen, ocultan o exponen."],
+ "Conocimientos disciplinares de matemáticas":["Domina álgebra, funciones, geometría, trigonometría, cálculo, estadística y probabilidad de la básica secundaria y la media.", "Repase factorización, funciones, Pitágoras, razones trigonométricas, límites, derivadas, integrales y medidas de dispersión."],
+ "Competencias pedagógicas en matemáticas":["Planea, enseña y evalúa las matemáticas con situaciones problema, representaciones y evaluación formativa.", "Repase los Lineamientos y Estándares de matemáticas, los DBA, Pólya, Duval y el Decreto 1290."],
+ "Conocimientos disciplinares de la básica primaria":["Domina los saberes de lenguaje, matemáticas, ciencias naturales, ciencias sociales e inglés que se enseñan de 1.º a 5.º.", "Repase gramática básica, operaciones con fracciones, área y perímetro, seres vivos, ciclo del agua y geografía e instituciones de Colombia."],
+ "Competencias pedagógicas en la básica primaria":["Enseña a leer y escribir, organiza el aula multigrado, usa el juego y los proyectos y evalúa de forma formativa.", "Repase Ferreiro y Teberosky, Vygotsky, Escuela Nueva, el aprendizaje basado en proyectos y el Decreto 1290."],
+ "Gestión directiva, administrativa y normativa":["Conoce el gobierno escolar, el Fondo de Servicios Educativos, la Ley 1620, el Decreto 1278 y las funciones del rector.", "Repase la Ley 115, la Ley 715 (art. 10), el Decreto 1860, la Guía 34, la Ley 1620 y el Decreto 1965."],
+ "Gestión académica y liderazgo pedagógico":["Lidera el currículo, el SIEE, el acompañamiento docente y el plan de mejoramiento a partir de los resultados.", "Repase el Decreto 1290, la ruta de mejoramiento de la Guía 34, el Decreto 1421 y el uso pedagógico de las pruebas Saber."],
+ "Orientación escolar, desarrollo y convivencia":["Comprende el desarrollo humano, la Ruta de Atención Integral, la protección de derechos y la orientación socio-ocupacional.", "Repase Erikson y Piaget, la Ley 1620, el Decreto 1965, la Ley 1098 y los primeros auxilios psicológicos."],
+ "Acompañamiento pedagógico y trabajo con familias":["Asesora a docentes, diseña programas de convivencia y bienestar y fortalece la alianza con las familias.", "Repase las prácticas restaurativas, las alertas tempranas, la escuela de padres y la Guía 49."]
+};
+const QUOTES=['"La preparación de hoy es la tranquilidad del día de la prueba."','"Cada pregunta que resuelve aquí es un punto a su favor el día del examen."','"Equivocarse en el simulacro es aprender; equivocarse en la prueba es perder la plaza."','"Usted ya eligió enseñar. Ahora demuestre todo lo que sabe."','"Un simulacro por semana, una competencia a la vez."'];
+const CHEERS=['¡Buen comienzo! Lea cada enunciado completo antes de mirar las opciones.','¡Ya va por la mitad! Mantenga la concentración y el ritmo.','¡Recta final! Revise las marcadas antes de terminar.'];
+
+/* ===== CONFIGURACIÓN DEL NEGOCIO: edite aquí ===== */
+const CFG={
+  wa:'573146066202',            // WhatsApp con indicativo, solo dígitos. Ej.: 573001234567
+  waShow:'314 606 6202',
+  nequi:'314 606 6202',  // cuenta Nequi para los pagos        // cómo se muestra el número. Ej.: +57 300 123 4567
+  price:{i:'$70.000',r:'$80.000',d:'$90.000',dir:'$100.000',all:''},
+  ab:{abm:'$70.000',abp:'$70.000',abd:'$80.000',abo:'$70.000'}  // pruebas de aptitudes y competencias básicas (140 preguntas)  // i: prueba docente; r: prueba directiva (rector o coordinador)
+};
+const L=['A','B','C'];
+const ctx=(it,fold)=>{let h='';if(it.t){const p=it.t.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join('');
+  h+=fold?`<details><summary>Ver el texto base</summary><div class="tb">${p}</div></details>`:`<div class="tb"><b>Lea el siguiente texto y responda la pregunta.</b>${p}</div>`}
+  if(it.img)h+=`<figure>${it.img}</figure>`;return h};
+const MODES={sim:'Simulacro',pra:'Práctica',pre:'Presentación'};
+const KEY='simcd.v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cache={};
+let bank='ped',mode='sim',S=null,tick=null,filt='all';
+
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}},
+  set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
+
+/* frase motivadora rotativa */
+let qi0=Math.floor(Math.random()*QUOTES.length);
+const rot=()=>{$('quote').textContent=QUOTES[qi0++%QUOTES.length]};rot();setInterval(rot,9000);
+
+/* ===== acceso por código ===== */
+let META=null,CODES=null;const KEYS={};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const isOpen=id=>!!KEYS[id];
+const me=()=>store.get().me||{};
+async function meta(){return META||(META=await fetch('demo.json').then(r=>{if(!r.ok)throw new Error('meta');return r.json()}))}
+const DEMOB={};const demoBank=id=>DEMOB[id]||(DEMOB[id]={comp:META[id].comp,items:META[id].items});
+const bk=()=>S.d?demoBank(S.b):cache[S.b];
+const ensure=()=>S.d?meta().then(()=>demoBank(S.b)):load(S.b);
+const norm=s=>{s=String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');if(s.length===14&&s.startsWith('SC'))s=s.slice(2);return s};
+async function sha(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryCode(raw){
+  const c=norm(raw);if(c.length!==12)return null;
+  CODES=CODES||await fetch('codes.json').then(r=>{if(!r.ok)throw new Error('codes');return r.json()});
+  const h=(await sha('sc1:'+c)).slice(0,24),e=CODES.e.find(x=>x.h===h);if(!e)return null;
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+  const wk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(e.s),iterations:CODES.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(e.i)},wk,ub(e.c));
+  return Object.assign({code:c},JSON.parse(new TextDecoder().decode(pt)));
+}
+async function restoreCodes(){for(const x of (store.get().codes||[])){try{const r=await tryCode(x.c);if(r)Object.assign(KEYS,r.k)}catch(e){}}}
+
+async function load(id){
+  if(cache[id])return cache[id];
+  if(!KEYS[id])throw new Error('locked');
+  const msg=$('loadMsg');msg.textContent='Abriendo su cuadernillo…';
+  const r=await fetch('enc/'+id+'.json');
+  if(!r.ok)throw new Error('No se pudo cargar el banco');
+  const rd=r.body&&r.body.getReader?r.body.getReader():null;let txt='';
+  if(rd){const dec=new TextDecoder();let got=0;for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});msg.textContent=`Abriendo su cuadernillo… ${Math.round(got/1024)} KB`}txt+=dec.decode()}
+  else txt=await r.text();
+  const e=JSON.parse(txt);
+  const k=await crypto.subtle.importKey('raw',ub(KEYS[id]),'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(e.i)},k,ub(e.c));
+  msg.textContent='';
+  return cache[id]=JSON.parse(new TextDecoder().decode(pt));
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function sample(B,n){ // estratificado por competencia
+  const by=B.comp.map((_,c)=>shuffle(B.items.map((it,i)=>i).filter(i=>B.items[i].c===c)));
+  const tot=B.items.length;let q=by.map(a=>Math.round(n*a.length/tot));
+  let d=n-q.reduce((s,x)=>s+x,0);let c=0;
+  while(d!==0){const k=c%q.length;if(d>0&&q[k]<by[k].length){q[k]++;d--}else if(d<0&&q[k]>0){q[k]--;d++}c++}
+  return shuffle(by.flatMap((a,k)=>a.slice(0,q[k])));
+}
+
+async function showComps(){
+  const B=await meta().then(m=>({comp:m[bank].comp,cnt:m[bank].cnt})).catch(e=>{$('loadMsg').textContent='No se pudo cargar la información de la prueba. Recargue la página.';return null});
+  if(!B)return;
+  $('bArt').innerHTML=ART(bank,{alt:'Ilustración de '+BANKS[bank].name});
+  const op=isOpen(bank);$('lockBox').classList.toggle('hide',op);$('modeBox').classList.toggle('hide',!op);
+  $('lockT').textContent=`${BANKS[bank].name}: simulacro bloqueado`;
+  $('compTitle').textContent=`Competencias evaluadas · ${BANKS[bank].name}`;
+  $('comps').innerHTML=B.comp.map((c,i)=>{const n=B.cnt[i];
+    return `<li><span class="n">${n}</span><div><h3>${esc(c)}</h3><p>${esc((DESC[c]||[''])[0])}</p></div></li>`}).join('');
+  const opts='<option value="-1">Todas las competencias</option>'+B.comp.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');
+  $('praC').innerHTML=opts;$('preC').innerHTML=opts;
+  $('preN').max=B.cnt.reduce((s,x)=>s+x,0);
+}
+
+function setMode(m){mode=m;for(const[id,v]of[['mSim','sim'],['mPra','pra'],['mPre','pre']])$(id).setAttribute('aria-pressed',m===v);
+  $('optSim').classList.toggle('hide',m!=='sim');$('optPra').classList.toggle('hide',m!=='pra');$('optPre').classList.toggle('hide',m!=='pre');
+  $('modeNote').textContent={sim:'Como en la prueba real: responde todo, puede volver atrás y ve la calificación y las justificaciones al final.',
+    pra:'Para estudiar: cada respuesta se califica de inmediato y se muestra la justificación.',
+    pre:'Para talleres y clases: proyecte el cuadernillo en grande, deje que el grupo responda y revele la respuesta con su justificación cuando usted decida. No se califica.'}[m];}
+
+function renderHist(){
+  const h=(store.get().hist||[]).slice(-6).reverse();
+  $('hist').innerHTML=h.length?h.map(x=>`<li><span>${esc(x.d)} · ${esc(BANKS[x.b]?.name||'')} · ${x.g?'Prueba gratis':x.m==='sim'?'Simulacro':'Práctica'} · ${x.n} preguntas</span><b>${x.s} / 100</b></li>`).join(''):'<li><span>Aún no hay intentos. Sus resultados quedarán guardados en este navegador.</span></li>';
+  const cur=store.get().cur;$('resume').classList.toggle('hide',!(cur&&!cur.done&&cur.t0));
+}
+
+function view(v){guard(v!=='vSetup');for(const x of['vSetup','vCover','vQuiz','vRes'])$(x).classList.toggle('hide',x!==v);$('top').classList.toggle('hide',v!=='vSetup');document.body.classList.toggle('pres',v==='vQuiz'&&S?.m==='pre');scrollTo(0,0)}
+
+async function start(){
+  if(!isOpen(bank)){showComps();return}
+  const B=await load(bank);let qs,i0=0;
+  if(mode==='sim')qs=sample(B,+$('simN').value);
+  else if(mode==='pra'){const c=+$('praC').value,n=+$('praN').value;let pool=B.items.map((_,i)=>i).filter(i=>c<0||B.items[i].c===c);
+    if($('praE').checked){const miss=new Set((store.get().miss||{})[bank]||[]);pool=pool.filter(i=>miss.has(B.items[i].n));
+      if(!pool.length){$('modeNote').textContent='Todavía no tiene preguntas falladas en esta selección. Haga primero un simulacro o una práctica.';return}}
+    qs=shuffle(pool).slice(0,n)}
+  else{const c=+$('preC').value,from=Math.max(1,+$('preN').value||1);
+    qs=B.items.map((_,i)=>i).filter(i=>c<0||B.items[i].c===c).sort((a,b)=>B.items[a].n-B.items[b].n);
+    i0=Math.max(0,qs.findIndex(i=>B.items[i].n>=from));}
+  begin(qs,mode,i0);
+}
+function begin(qs,m,i0=0,d=false){
+  const lim=m==='sim'&&$('simT').checked&&!d?Math.round(qs.length*90):0;
+  S={b:bank,m,qs,a:qs.map(()=>-1),f:qs.map(()=>0),rv:{},i:i0,t0:null,lim,done:false,d};
+  showCover();
+}
+function save(){if(S.m==='pre')return;const o=store.get();o.cur=S;store.set(o)}
+
+function showCover(){
+  const B=bk(),n=S.qs.length;
+  $('cvMode').textContent=MODES[S.m];
+  $('cvTitle').textContent=BANKS[S.b].name+(S.d?' · prueba gratis':'');$('cvWho').textContent=BANKS[S.b].who;
+  $('cvArt').innerHTML=ART(S.b,{alt:'Ilustración de '+BANKS[S.b].name});
+  $('cvTest').innerHTML=testInfo(S.b,n);
+  $('cvLic').textContent=lic();
+  $('cvN').textContent=S.m==='pre'?(n-S.i):n;
+  $('cvT').textContent=S.lim?Math.round(S.lim/60)+' min':'Libre';$('cvTl').textContent=S.lim?'tiempo límite':'sin límite de tiempo';
+  const inst=['Lea completo el enunciado antes de mirar las opciones.','Cada pregunta tiene tres opciones: Opción A, Opción B y Opción C. Solo una es correcta.',
+    'Marque su respuesta en el cuadernillo o rellenando la burbuja en la hoja de respuestas.'];
+  if(S.m==='sim')inst.push('Puede volver atrás, cambiar respuestas y marcar preguntas para revisarlas antes de terminar.',S.lim?'Cuando el tiempo se agote, el cuadernillo se califica automáticamente.':'Su tiempo se mide, pero no hay límite.','Al terminar verá su puntaje, su nivel por competencia y la justificación de cada respuesta.');
+  if(S.m==='pra')inst.push('Cada respuesta se califica al instante y aparece su justificación. Léala aunque haya acertado.');
+  if(S.m==='pre')inst.splice(2,1,'Deje que el grupo discuta y vote; luego pulse «Mostrar respuesta» para ver la clave y su justificación.','Use las flechas del teclado para avanzar y la tecla R para revelar la respuesta.');
+  $('cvInst').innerHTML=inst.map(x=>`<li>${esc(x)}</li>`).join('');
+  const cnt=B.comp.map(()=>0);S.qs.slice(S.m==='pre'?S.i:0).forEach(q=>cnt[B.items[q].c]++);
+  $('cvComps').innerHTML=B.comp.map((c,i)=>cnt[i]?`<li><div><span>${esc(c)}</span><small><b>Qué evalúa:</b> ${esc((DESC[c]||[''])[0])}</small><small><b>Clave para estudiar:</b> ${esc((DESC[c]||['',''])[1])}</small></div><b>${cnt[i]}</b></li>`:'').join('');
+  $('cvCheer').textContent={sim:'Respire, confíe en lo que sabe y dé lo mejor. Este es su ensayo para el día de la prueba.',pra:'Hoy se trata de aprender: cada error es una pista sobre qué estudiar.',pre:'Preparémonos juntos: discutir cada pregunta en grupo es la mejor forma de aprender.'}[S.m];
+  $('open').textContent=S.m==='pre'?'Comenzar la presentación':'Abrir el cuadernillo';
+  view('vCover');
+}
+
+async function openQuiz(){await ensure();if(!S.t0){S.t0=Date.now();save()}
+  view('vQuiz');$('qTitle').textContent=`${BANKS[S.b].name} · ${MODES[S.m]}`;
+  $('pTop').textContent=`Cuadernillo · ${BANKS[S.b].name}`;
+  $('legend').innerHTML=S.m==='pra'?'<span><i style="background:var(--ok);border-color:var(--ok)"></i>Correcta</span><span><i style="background:var(--red);border-color:var(--red)"></i>Incorrecta</span><span>⚑ Marcada</span>':'<span><i style="background:var(--ink);border-color:var(--ink)"></i>Respondida</span><span><i></i>Sin responder</span><span>⚑ Marcada</span>';
+  $('finish').textContent=S.m==='pre'?'Terminar presentación':'Terminar y calificar';
+  $('full').classList.toggle('hide',S.m!=='pre');$('clock').classList.toggle('hide',S.m==='pre');
+  $('pKeys').textContent=S.m==='pre'?'Atajos: A, B, C para marcar, R para mostrar la respuesta, flechas para moverse.':'Atajos: teclas A, B, C para responder y flechas para moverse.';
+  clearInterval(tick);tick=setInterval(clock,1000);clock();draw()}
+
+function clock(){if(!S||S.done||!S.t0||S.m==='pre')return;const el=(Date.now()-S.t0)/1000;
+  if(S.lim){const r=Math.max(0,S.lim-el);$('clock').textContent=fmt(r);$('clock').classList.toggle('low',r<300);if(r<=0)finish()}
+  else $('clock').textContent=fmt(el)}
+const fmt=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+
+const isLocked=k=>S.m==='pra'?S.a[k]>=0:S.m==='pre'?!!S.rv[k]:false;
+function draw(){
+  const B=bk(),it=B.items[S.qs[S.i]],ans=S.a[S.i],pre=S.m==='pre',locked=isLocked(S.i);
+  const tot=S.qs.length;
+  $('qCount').textContent=`Pregunta ${S.i+1} de ${tot}`;
+  $('progBar').style.width=(pre?(S.i+1)/tot:S.a.filter(x=>x>=0).length/tot)*100+'%';
+  $('qComp').textContent=B.comp[it.c];
+  $('qNum').textContent=pre?`Pregunta ${it.n}`:`Pregunta ${S.i+1}`;
+  $('pPage').textContent=pre?`N.º ${it.n} de ${B.items.length}`:`Página ${S.i+1} de ${tot}`;
+  $('pFoot').textContent=lic()||`${MODES[S.m]} · ${BANKS[S.b].name}`;
+  $('qCtx').innerHTML=ctx(it);$('qStem').textContent=it.q;
+  $('qOpts').innerHTML=it.o.map((o,j)=>{let c='';if(locked){if(j===it.k)c='good';else if(j===ans)c='bad'}else if(j===ans)c='sel';
+    return `<button type="button" class="opt ${c}" data-j="${j}" ${locked?'disabled':''} aria-pressed="${j===ans}" aria-label="Opción ${L[j]}: ${esc(o)}"><span class="L"><small>OPCIÓN</small><b>${L[j]}</b></span><span class="T">${esc(o)}</span></button>`}).join('');
+  let fb='';
+  if(locked){const ok=ans===it.k;
+    const h=pre?(ans<0?`La respuesta correcta es la Opción ${L[it.k]}`:ok?`¡Correcto! Es la Opción ${L[it.k]}`:`La respuesta correcta es la Opción ${L[it.k]}`):ok?`¡Correcto! Es la Opción ${L[it.k]}`:`Incorrecto. La respuesta correcta es la Opción ${L[it.k]}`;
+    fb=`<div class="fb ${pre&&ans<0?'info':ok?'':'no'}"><h3>${h}</h3><p>${esc(it.j)}</p></div>`}
+  $('qFb').innerHTML=fb;
+  $('prev').disabled=S.i===0;
+  $('next').textContent=S.i===tot-1?(pre?'Terminar presentación':'Terminar y calificar'):'Siguiente';
+  $('flag').setAttribute('aria-pressed',!!S.f[S.i]);$('flag').textContent=S.f[S.i]?'Marcada para revisar':'Marcar para revisar';$('flag').classList.toggle('hide',pre);
+  $('reveal').classList.toggle('hide',!pre);$('reveal').textContent=S.rv[S.i]?'Ocultar respuesta':'Mostrar respuesta';
+  if(!pre)drawSheet();
+}
+function drawSheet(){
+  const B=bk(),pra=S.m==='pra';
+  $('sheet').innerHTML=S.qs.map((qi,k)=>{const a=S.a[k],it=B.items[qi],lk=pra&&a>=0;
+    return `<div class="sr${k===S.i?' cur':''}${S.f[k]?' m':''}"><button type="button" class="sn" data-k="${k}" aria-label="Ir a la pregunta ${k+1}">${k+1}</button>${L.map((l,j)=>{let c='';
+      if(lk){if(j===it.k)c='g';else if(j===a)c='w'}else if(a===j)c='f';
+      return `<button type="button" class="bb ${c}" data-k="${k}" data-j="${j}" ${lk?'disabled':''} aria-label="Pregunta ${k+1}, opción ${l}" aria-pressed="${a===j}">${l}</button>`}).join('')}</div>`}).join('');
+  const sh=$('sheet'),r=sh.querySelector('.cur');
+  if(r&&(r.offsetTop<sh.scrollTop||r.offsetTop+r.offsetHeight>sh.scrollTop+sh.clientHeight))sh.scrollTop=r.offsetTop-sh.clientHeight/2;
+}
+function choose(j,k=S.i){if(!S||S.done)return;if(isLocked(k))return;
+  const before=S.a.filter(x=>x>=0).length;S.a[k]=j;const after=S.a.filter(x=>x>=0).length;
+  if(k!==S.i)S.i=k;save();draw();
+  const tot=S.qs.length;$('cheer').innerHTML='';
+  if(S.m!=='pre'&&tot>=10&&after>before){const ms=[Math.ceil(tot*.1),Math.ceil(tot*.5),Math.ceil(tot*.8)].indexOf(after);
+    if(ms>=0)$('cheer').innerHTML=`<div class="cheer" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 7 l4 8 9 1.3 -6.5 6.3 1.5 9 -8 -4.2 -8 4.2 1.5 -9 -6.5 -6.3 9 -1.3z" fill="#c81e3a"/></svg><span>${CHEERS[ms]}</span></div>`}
+}
+function go(k){if(k<0||k>=S.qs.length)return;S.i=k;save();$('cheer').innerHTML='';draw();$('qStem').focus({preventScroll:true});if(S.m==='pre'||innerWidth<860)$('qComp').scrollIntoView({block:'nearest'})}
+
+function finish(){
+  if(!S||S.done)return;clearInterval(tick);
+  if(S.m==='pre'){S=null;if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});view('vSetup');renderHist();return}
+  S.done=true;S.t1=Date.now();
+  const B=bk();const by=B.comp.map(()=>[0,0]);let ok=0;
+  const o=store.get();o.miss=o.miss||{};const miss=new Set(o.miss[S.b]||[]);
+  S.qs.forEach((qi,k)=>{const it=B.items[qi];by[it.c][1]++;if(S.a[k]===it.k){ok++;by[it.c][0]++;miss.delete(it.n)}else if(S.a[k]>=0)miss.add(it.n)});
+  o.miss[S.b]=[...miss];
+  const s=Math.round(ok/S.qs.length*100);S.res={ok,s,by};
+  const d=new Date();o.hist=(o.hist||[]).concat({g:S.d?1:0,d:d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),b:S.b,m:S.m,n:S.qs.length,s}).slice(-30);
+  o.cur=S;store.set(o);showRes();
+}
+const lvl=p=>p>=80?['Avanzado','var(--ok)','#137a43']:p>=60?['Satisfactorio','var(--blue)','#1f4bb8']:p>=40?['Mínimo','var(--warn)','#b35c00']:['Insuficiente','var(--red)','#c81e3a'];
+const medal=(col,s)=>`<svg viewBox="0 0 120 150" role="img" aria-label="Medalla de nivel"><path d="M30 0 h22 l16 50 h-22z" fill="#c81e3a"/><path d="M90 0 h-22 l-16 50 h22z" fill="#1f4bb8"/><circle cx="60" cy="96" r="50" fill="#fff"/><circle cx="60" cy="96" r="42" fill="${col}"/><path d="M60 66 l9 18 20 3 -14.5 14 3.4 20 -17.9-9.4 -17.9 9.4 3.4-20 -14.5-14 20-3z" fill="#ffd23f"/></svg>`;
+const MSG=[[80,'¡Excelente! Está listo para la prueba','Siga con simulacros completos para sostener el ritmo.'],[60,'¡Muy bien! Va por buen camino','Supera la referencia; refuerce sus dos competencias más bajas.'],[40,'Está cerca, no se detenga','Practique por competencia y vuelva a intentarlo esta semana.'],[0,'Cada intento suma','Empiece por las competencias más bajas y repase las justificaciones.']];
+
+function showRes(){
+  const B=bk(),R=S.res;view('vRes');
+  const [lv,,hex]=lvl(R.s),msg=MSG.find(m=>R.s>=m[0]);
+  $('rMedal').innerHTML=medal(hex,R.s);
+  $('rScore').innerHTML=`${R.s}<small> /100</small>`;
+  $('rHead').textContent=msg[1];
+  const sec=Math.round(((S.t1||Date.now())-S.t0)/1000),na=S.a.filter(x=>x<0).length;
+  $('rSub').textContent=`${BANKS[S.b].name} · ${R.ok} de ${S.qs.length} correctas · ${na} sin responder · tiempo ${fmt(sec)}. ${msg[2]}`;
+  $('rLvl').textContent='Nivel '+lv;
+  $('rScale').style.width=R.s+'%';const ps=PASS(S.b);$('rScale').nextElementSibling.style.left=ps+'%';
+  $('rPass').textContent=`La línea roja marca ${ps} puntos, el mínimo aprobatorio para ${DIR(S.b)?'directivos docentes':'docentes'} en convocatorias recientes de la CNSC. ${R.s>=ps?'Usted lo supera por '+(R.s-ps)+' puntos.':'Le faltan '+(ps-R.s)+' puntos para alcanzarlo.'} Confírmelo en su convocatoria.`;
+  const rows=B.comp.map((c,i)=>({c,i,ok:R.by[i][0],n:R.by[i][1],p:R.by[i][1]?Math.round(R.by[i][0]/R.by[i][1]*100):null})).filter(x=>x.n);
+  $('rBars').innerHTML=rows.map(x=>{const [lv,col]=lvl(x.p);return `<div class="cb"><div class="top"><span>${esc(x.c)}</span><b>${x.p}%</b></div><div class="track"><i style="width:${x.p}%;background:${col}"></i><em></em></div><small>${x.ok} de ${x.n} correctas · ${lv}</small></div>`}).join('');
+  const weak=rows.slice().sort((a,b)=>a.p-b.p).slice(0,2);
+  $('rTips').innerHTML=weak.map(x=>`<div><b>${esc(x.c)} · ${x.p}%</b>${esc((DESC[x.c]||['',''])[1])}</div>`).join('')+(R.s>=80?'<div><b>Buen nivel</b>Mantenga la práctica con simulacros completos y con tiempo para afianzar el ritmo de la prueba.</div>':'');
+  $('drill').disabled=!S.qs.some((qi,k)=>S.a[k]!==B.items[qi].k);
+  filt='all';rev();sendBox();
+}
+function rev(){
+  const B=bk();
+  for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.f===filt);
+  const list=S.qs.map((qi,k)=>({it:B.items[qi],k,a:S.a[k],m:S.f[k]})).filter(x=>{const st=x.a<0?'na':x.a===x.it.k?'ok':'no';return filt==='all'||filt===st||(filt==='m'&&x.m)});
+  $('rev').innerHTML=list.length?list.map(x=>{const st=x.a<0?'na':x.a===x.it.k?'ok':'no';
+    return `<article class="ri ${st}"><div class="meta"><span>Pregunta ${x.k+1}</span><span>${esc(B.comp[x.it.c])}</span><span>N.º ${x.it.n} del cuadernillo</span><span>${st==='ok'?'Correcta':st==='no'?'Su respuesta: Opción '+L[x.a]:'Sin responder'}</span></div>
+    <div class="ctx">${ctx(x.it,1)}</div><p>${esc(x.it.q)}</p><ol>${x.it.o.map((o,j)=>`<li class="${j===x.it.k?'k':j===x.a?'u':''}"><b>OPCIÓN ${L[j]}</b><span>${esc(o)}</span></li>`).join('')}</ol>
+    <p class="jus"><b>Respuesta correcta: Opción ${L[x.it.k]}.</b> ${esc(x.it.j)}</p></article>`}).join(''):'<p class="note">No hay preguntas en este filtro.</p>';
+}
+
+
+/* ===== textos de la prueba real ===== */
+const AB=id=>/^ab[mpdo]$/.test(id);const DIR=id=>id==='rec'||id==='coo'||id==='abd';const PASS=id=>DIR(id)?70:60;
+function testInfo(id,n){
+  const m=META&&META[id],tot=m?m.cnt.reduce((s,x)=>s+x,0):500,nc=m?m.comp.length:0;
+  const kind=DIR(id)?'directivos docentes':'docentes de aula';
+  const ps=PASS(id),mt=DIR(id)?80:75;
+  return `<h3>¿Con cuánto puntaje se gana la prueba?</h3>
+  <p class="passbox"><b>Puntaje mínimo para aprobar: ${ps} de 100.</b> La prueba de conocimientos es eliminatoria: con menos de ${ps} puntos se sale del concurso. Ese ha sido el mínimo para ${DIR(id)?'directivos docentes (rector y coordinador)':'docentes de aula'} en las convocatorias recientes de la CNSC; confírmelo en el acuerdo de su convocatoria. <b>Meta con este simulacro: ${mt} o más.</b> Aprobar no asegura la plaza: después se suman la psicotécnica, los antecedentes y, según la convocatoria, la entrevista, y las plazas se asignan en orden de puntaje.</p>
+  <h3>¿Cuántas preguntas evalúa la prueba?</h3>
+  <p>La CNSC publica el número exacto de preguntas y el tiempo de cada prueba en la <b>Guía de Orientación al Aspirante</b> de cada convocatoria, así que cambia de un concurso a otro. Revise siempre la guía de su convocatoria. Lo que se ha mantenido para ${kind} es esto:</p>
+  <ul><li><b>Pruebas escritas de selección múltiple</b> con única respuesta, presentadas en una sola jornada.</li>
+  <li><b>Prueba eliminatoria:</b> la de conocimientos específicos y pedagógicos (o la de aptitudes y competencias básicas, según la convocatoria). En convocatorias recientes el mínimo aprobatorio fue <b>60/100 para docentes y 70/100 para directivos docentes</b>.</li>
+  <li><b>Prueba psicotécnica:</b> clasificatoria; suma puntos, pero no elimina.</li></ul>
+  ${AB(id)?'<p><b>Estructura de esta prueba:</b> cinco partes de 28 preguntas: lectura crítica, razonamiento cuantitativo, competencias blandas, conocimientos disciplinares y competencias pedagógicas de su cargo. Elija «140 preguntas» en el modo Simulacro para hacerla completa.</p>':''}
+  <p><b>Este simulacro:</b> banco de ${tot} preguntas en ${nc} competencias. Este cuadernillo trae <b>${n} preguntas</b>, repartidas por competencia como muestra la lista de arriba. Para ensayar el ritmo del examen, haga el simulacro de 100 preguntas con tiempo límite.</p>`;
+}
+const lic=()=>{const p=me();return p.n?`Cuadernillo de ${p.n}${p.e?' · '+p.e:''}`:''};
+
+/* ===== paquetes, precios y WhatsApp ===== */
+const AREAS=Object.keys(BANKS).filter(x=>!['ped','rec','coo'].includes(x)&&!AB(x));
+function pkgs(){const P=[];
+  if(CFG.price.all)P.push({id:'all',g:'Paquetes',t:'Todos los simulacros (19 pruebas)',pr:CFG.price.all});
+  P.push({id:'dir',g:'Paquetes',t:'Directivos docentes: Rector + Coordinador',pr:CFG.price.dir});
+  for(const a of AREAS)P.push({id:'d-'+a,g:'Docente de aula: prueba pedagógica + su área',t:`Prueba pedagógica + ${BANKS[a].name}`,pr:CFG.price.d});
+  for(const b of Object.keys(BANKS).filter(x=>!AB(x)))P.push({id:'i-'+b,g:'Un solo simulacro',t:BANKS[b].name,pr:DIR(b)?CFG.price.r:CFG.price.i});
+  for(const b of Object.keys(BANKS).filter(AB))P.push({id:'i-'+b,g:'Aptitudes y competencias básicas · 140 preguntas',t:BANKS[b].name,pr:CFG.ab[b]});
+  return P}
+const pkgName=id=>(pkgs().find(p=>p.id===id)||{}).t||({apt:'Las 4 pruebas de aptitudes y competencias básicas'}[id])||'';
+function waText(){const p=me(),sel=$('fP').value;
+  return `Hola, soy ${p.n||$('fN').value||'docente'}${(p.e||$('fE').value)?' ('+(p.e||$('fE').value)+')':''}. Quiero comprar el simulacro: ${pkgName(sel)}. Voy a pagar por Nequi al ${CFG.nequi}. Le envío el comprobante por aquí.`}
+const waUrl=t=>CFG.wa?`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`:'';
+function setWa(){const u=waUrl(waText());
+  for(const id of ['waBuy','ovWa','heroWa']){const a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled')}else{a.href='#acceso';a.setAttribute('aria-disabled','true')}}
+  $('heroWa').removeAttribute('aria-disabled');if(!u)$('heroWa').removeAttribute('target');
+  $('waNote').textContent=CFG.wa?`WhatsApp: ${CFG.waShow||'+'+CFG.wa}`:'El número de WhatsApp aún no está configurado.'}
+function renderPkgs(){let g='',h='';for(const p of pkgs()){if(p.g!==g){h+=(g?'</optgroup>':'')+`<optgroup label="${esc(p.g)}">`;g=p.g}h+=`<option value="${p.id}">${esc(p.t)} · ${esc(p.pr)}</option>`}
+  $('fP').innerHTML=h+'</optgroup>';$('fP').value=me().p||'d-mat';if(!$('fP').value)$('fP').value='d-mat'}
+function renderPrices(){
+  $('plist').innerHTML=[['i','Una prueba docente','Prueba pedagógica o cualquiera de las 16 áreas específicas. 500 preguntas.',''],
+    ['r','Una prueba de directivos','Rector o Coordinador. 500 preguntas.',''],
+    ['d','Docente de aula completo','Prueba pedagógica + el simulacro de su área específica. 1.000 preguntas.','best'],
+    ['dir','Directivos docentes','Rector + Coordinador. 1.000 preguntas.',''],
+    ['i','Aptitudes y competencias básicas','Prueba completa de 140 preguntas por cargo: Matemáticas, Básica primaria o Docente orientador. La de Directivo docente cuesta $80.000.',''],
+    ['all','Todos los simulacros','Las 19 pruebas: 17 de docentes ($70.000 c/u) + 2 de directivos ($80.000 c/u). 9.500 preguntas.','']].filter(x=>CFG.price[x[0]])
+   .map(([k,t,d,c])=>`<div class="${c}"><b>${t}</b><strong>${esc(CFG.price[k])}</strong><small>${d}</small></div>`).join('')}
+function openPrices(){renderPrices();setWa();$('ov').classList.remove('hide');$('ovX').focus()}
+function closePrices(){$('ov').classList.add('hide')}
+
+/* ===== catálogo ilustrado ===== */
+function renderCards(){
+  $('cards').innerHTML=Object.keys(BANKS).map(id=>{const b=BANKS[id],op=isOpen(id),nc=META?META[id].comp.length:'';
+    return `<article class="card"><div class="illu">${ART(id,{alt:'Ilustración de '+b.name})}</div><div class="bd">
+      <span class="tag${op?' on':''}">${op?'Activo':(META?META[id].cnt.reduce((s,x)=>s+x,0):500)+' preguntas'+(nc?' · '+nc+' competencias':'')}</span>
+      <h3>${esc(b.name)}</h3><small>${esc(b.who)}</small>
+      <div class="pr"><b>${op?'Listo para resolver':esc(AB(id)?CFG.ab[id]:DIR(id)?CFG.price.r:CFG.price.i)}</b></div>
+      <div class="row">${op?`<button class="btn sm" type="button" data-go="${id}">Resolver</button>`:`<button class="btn sm" type="button" data-buy="${id}">Lo quiero</button>`}</div>
+    </div></article>`}).join('')}
+function markPick(){for(const l of $('pick').querySelectorAll('label')){const v=l.querySelector('input').value,op=isOpen(v);l.classList.toggle('open',op);
+  let s=l.querySelector('.badge');if(!s){s=document.createElement('span');s.className='badge';l.appendChild(s)}s.textContent=op?'Activo':'Bloqueado'}}
+function renderMine(){const ids=Object.keys(BANKS).filter(isOpen);
+  $('mine').innerHTML=ids.length?ids.map(i=>`<li>${esc(BANKS[i].name)}</li>`).join(''):'<li class="none">Aún no ha activado ningún simulacro.</li>'}
+function refreshAccess(){renderCards();markPick();renderMine();showComps()}
+function pickBank(id){bank=id;$('bk-'+id).checked=true;showComps();$('empezar').scrollIntoView({behavior:'smooth'})}
+function wantBank(id){$('fP').value=AB(id)?'i-'+id:AREAS.includes(id)?'d-'+id:DIR(id)?'dir':'i-'+id;setWa();$('acceso').scrollIntoView({behavior:'smooth'});setTimeout(()=>$(me().n?'fP':'fN').focus({preventScroll:true}),400)}
+function startDemo(id){bank=id;$('bk-'+id).checked=true;meta().then(()=>{const B=demoBank(id);begin(B.items.map((_,i)=>i),'pra',0,true)})}
+
+/* ===== informe de resultados ===== */
+const LVL=p=>p>=80?'Avanzado':p>=60?'Satisfactorio':p>=40?'Mínimo':'Insuficiente';
+function report(full){
+  const B=bk(),R=S.res,p=me(),n=S.qs.length,d=new Date(S.t1||Date.now());
+  const out=[`BEXUM · INFORME DE RESULTADOS · SIMULACRO CONCURSO DOCENTE`,`Docente: ${p.n||'sin registrar'}${p.e?' ('+p.e+')':''}`,
+    `Prueba: ${BANKS[S.b].name} · ${S.d?'Prueba gratis':MODES[S.m]} · ${d.toLocaleDateString('es-CO')} ${d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}`,
+    `Puntaje: ${R.s}/100 · ${R.ok} de ${n} correctas · Nivel ${LVL(R.s)}`,`Mínimo para aprobar: ${PASS(S.b)}/100 · ${R.s>=PASS(S.b)?'Lo supera':'Le faltan '+(PASS(S.b)-R.s)+' puntos'}`,'','RESULTADO POR COMPETENCIA'];
+  const rows=B.comp.map((c,i)=>({c,ok:R.by[i][0],n:R.by[i][1]})).filter(x=>x.n).map(x=>({...x,pc:Math.round(x.ok/x.n*100)}));
+  rows.forEach(x=>out.push(`- ${x.c}: ${x.pc}% (${x.ok} de ${x.n}) · ${LVL(x.pc)}`));
+  out.push('','QUÉ REFORZAR PRIMERO');rows.slice().sort((a,b)=>a.pc-b.pc).slice(0,2).forEach(x=>out.push(`- ${x.c}: ${(DESC[x.c]||['',''])[1]}`));
+  const bad=S.qs.map((qi,k)=>({it:B.items[qi],k,a:S.a[k]})).filter(x=>x.a!==x.it.k);
+  out.push('',bad.length?`PREGUNTAS PARA REPASAR (${bad.length})`:'¡Respondió bien todas las preguntas!');
+  if(full)bad.forEach(x=>out.push('',`Pregunta ${x.k+1} (N.º ${x.it.n} del banco) · ${B.comp[x.it.c]}`,x.it.q,
+    ...x.it.o.map((o,j)=>`  Opción ${L[j]}. ${o}`),`Su respuesta: ${x.a<0?'sin responder':'Opción '+L[x.a]}`,`Respuesta correcta: Opción ${L[x.it.k]}`,`Justificación: ${x.it.j}`));
+  else out.push(bad.map(x=>`P${x.k+1}: correcta ${L[x.it.k]}${x.a<0?' (sin responder)':', marcó '+L[x.a]}`).join(' · '));
+  return out.join('\n');
+}
+function sendBox(){
+  const p=me(),full=report(true),short=report(false);$('repTxt').value=full;$('sendMsg').textContent='';
+  $('sendTo').textContent=p.e?`Se enviará a: ${p.e}`:'Registre su correo en la sección «Regístrese» para enviarse el informe.';
+  let body=short.length>1600?short.slice(0,1600)+'…':short;body+='\n\nEl informe completo, con todas las justificaciones, está en el simulacro: botón «Copiar informe completo».';
+  $('mailBtn').href=`mailto:${encodeURIComponent(p.e||'')}?subject=${encodeURIComponent('Mis resultados · '+BANKS[S.b].name)}&body=${encodeURIComponent(body)}`;
+  $('waRep').href=`https://wa.me/${CFG.wa||''}?text=${encodeURIComponent(short.slice(0,1500))}`;
+  $('waRep').textContent=CFG.wa?'Enviar al asesor por WhatsApp':'Enviar por WhatsApp';
+}
+function dlHtml(){const B=bk(),p=me();const e=esc;const txt=report(true);
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe ${e(BANKS[S.b].name)}</title><style>body{font:12pt/1.5 "Times New Roman",serif;max-width:17cm;margin:2cm auto;text-align:justify;color:#000}h1{font-size:14pt;text-align:center}pre{white-space:pre-wrap;font:12pt/1.5 "Times New Roman",serif;text-align:justify}</style></head><body><h1>${e(BANKS[S.b].name)} · ${e(p.n||'')}</h1><pre>${e(txt)}</pre></body></html>`}
+
+/* ===== protección del cuadernillo ===== */
+let G=false;
+function wmPaint(){const p=me(),code=((store.get().codes||[]).slice(-1)[0]||{}).c||'';
+  const t=esc(`${p.n||'Usuario sin registrar'} · ${p.e||''}`),t2=esc(`BEXUM · ${code?'SC-…'+code.slice(-4)+' · ':''}${new Date().toLocaleDateString('es-CO')}`);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240"><g transform="rotate(-24 210 120)" font-family="Arial,sans-serif" font-weight="700" fill="#7a7f8c" text-anchor="middle"><text x="210" y="112" font-size="17">${t}</text><text x="210" y="136" font-size="13">${t2}</text></g></svg>`;
+  $('wm').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
+function guard(on){G=on;document.body.classList.toggle('guard',on);$('wm').classList.toggle('hide',!on);if(on)wmPaint();else shield(false)}
+function shield(on){$('shield').classList.toggle('hide',!on)}
+const free=t=>t&&t.closest&&t.closest('input,textarea,select');
+for(const ev of ['copy','cut','contextmenu','dragstart','selectstart'])document.addEventListener(ev,e=>{if(G&&!free(e.target))e.preventDefault()},true);
+addEventListener('beforeprint',()=>{if(G)shield(true)});
+addEventListener('blur',()=>{if(G)shield(true)});
+addEventListener('focus',()=>shield(false));
+document.addEventListener('visibilitychange',()=>{if(G&&document.hidden)shield(true)});
+$('shield').onclick=()=>shield(false);
+addEventListener('keydown',e=>{if(!G)return;const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['p','s','c','x','a','u'].includes(k)&&!free(e.target)){e.preventDefault();e.stopImmediatePropagation()}
+  if(e.metaKey&&e.shiftKey&&['3','4','5','s'].includes(k))shield(true)},true);
+addEventListener('keyup',e=>{if(G&&(e.key==='PrintScreen'||e.key==='Snapshot')){shield(true);try{navigator.clipboard.writeText('Contenido protegido · BEXUM').catch(()=>{})}catch(x){}}},true);
+
+/* eventos */
+$('pick').addEventListener('change',e=>{bank=e.target.value;showComps()});
+$('mSim').onclick=()=>setMode('sim');$('mPra').onclick=()=>setMode('pra');$('mPre').onclick=()=>setMode('pre');
+$('go').onclick=()=>start().catch(()=>{$('loadMsg').textContent='No se pudo cargar el banco de preguntas.'});
+$('resume').onclick=()=>{const c=store.get().cur;if(c&&(c.d||isOpen(c.b))){S=c;S.rv=S.rv||{};bank=S.b;openQuiz()}else{$('modeNote').textContent='Active el código de este simulacro para continuar el intento guardado.'}};
+$('open').onclick=()=>openQuiz();
+$('back').onclick=()=>{S=null;view('vSetup');renderHist();$('empezar').scrollIntoView()};
+$('qOpts').onclick=e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.j)};
+$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.j!=null)choose(+b.dataset.j,+b.dataset.k);else go(+b.dataset.k)};
+$('prev').onclick=()=>go(S.i-1);
+$('next').onclick=()=>{if(S.i===S.qs.length-1)ask();else go(S.i+1)};
+$('flag').onclick=()=>{S.f[S.i]=S.f[S.i]?0:1;save();draw()};
+$('reveal').onclick=()=>{S.rv[S.i]=!S.rv[S.i];draw()};
+$('full').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen?.().catch(()=>{});else d.documentElement.requestFullscreen?.().catch(()=>{$('full').textContent='No disponible aquí'})};
+$('finish').onclick=()=>ask();
+function ask(){if(S.m==='pre')return finish();const na=S.a.filter(x=>x<0).length,fb=$('finish');
+  if(na&&!fb.dataset.sure){fb.dataset.sure='1';fb.textContent=`Quedan ${na} sin responder · confirmar`;setTimeout(()=>{delete fb.dataset.sure;fb.textContent='Terminar y calificar'},4000);if(document.activeElement!==fb)fb.focus();return}
+  delete fb.dataset.sure;fb.textContent='Terminar y calificar';finish()}
+
+$('heroPrices').onclick=openPrices;$('ctPrices').onclick=openPrices;$('navPrices').onclick=e=>{e.preventDefault();openPrices()};$('regPrices').onclick=openPrices;$('ovX').onclick=closePrices;
+$('ov').onclick=e=>{if(e.target===$('ov'))closePrices()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').classList.contains('hide'))closePrices()});
+$('heroWa').onclick=e=>{if(!CFG.wa||!me().n){e.preventDefault();$('acceso').scrollIntoView({behavior:'smooth'});$(me().n?'fP':'fN').focus({preventScroll:true})}};
+for(const id of ['fN','fE','fP'])$(id).addEventListener('input',setWa);
+$('reg').addEventListener('submit',e=>{e.preventDefault();const n=$('fN').value.trim(),em=$('fE').value.trim(),m=$('regMsg');
+  if(n.length<3){m.className='msg no';m.textContent='Escriba su nombre completo.';$('fN').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className='msg no';m.textContent='Revise su correo electrónico.';$('fE').focus();return}
+  const o=store.get();o.me={n,e:em,p:$('fP').value};store.set(o);m.className='msg ok';m.textContent='Datos guardados. Ahora pida la cuenta por WhatsApp o active su código.';setWa()});
+$('act').onclick=async()=>{const m=$('actMsg'),b=$('act');
+  if(!me().n||!me().e){m.className='msg no';m.textContent='Primero registre su nombre y su correo, y pulse «Guardar mis datos».';$('fN').focus();return}
+  const raw=$('fC').value;if(norm(raw).length!==12){m.className='msg no';m.textContent='El código tiene 12 caracteres después de «SC-». Revíselo.';return}
+  b.disabled=true;m.className='msg';m.textContent='Verificando el código…';
+  try{const r=await tryCode(raw);
+    if(!r){m.className='msg no';m.textContent='Código no válido. Revíselo o escríbanos por WhatsApp.';return}
+    Object.assign(KEYS,r.k);const o=store.get();o.codes=(o.codes||[]).filter(x=>x.c!==r.code).concat({c:r.code,p:r.p});store.set(o);
+    m.className='msg ok';m.textContent=`¡Listo! Se activó: ${pkgName(r.p)}.`;$('fC').value='';
+    refreshAccess();const first=Object.keys(r.k)[0];if(first)pickBank(r.p.startsWith('d-')?r.p.slice(2):first)}
+  catch(e){m.className='msg no';m.textContent='No se pudo verificar el código. Revise su conexión e intente de nuevo.'}
+  finally{b.disabled=false}};
+$('fC').addEventListener('keydown',e=>{if(e.key==='Enter')$('act').click()});
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)pickBank(b.dataset.go);else if(b.dataset.try)startDemo(b.dataset.try);else if(b.dataset.buy)wantBank(b.dataset.buy)};
+$('buy').onclick=()=>wantBank(bank);
+$('copyRep').onclick=async()=>{const m=$('sendMsg');try{await navigator.clipboard.writeText($('repTxt').value);m.className='msg ok';m.textContent='Informe copiado. Péguelo en un correo dirigido a usted.'}catch(e){$('repTxt').focus();$('repTxt').select();m.className='msg';m.textContent='Seleccioné el informe: cópielo con Ctrl+C (o mantenga pulsado en el celular).'}};
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}if(DL)$('dlRep').classList.remove('hide')})();
+$('dlRep').onclick=async()=>{const m=$('sendMsg');try{await DL.save({filename:`Informe_${BANKS[S.b].name.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ]+/g,'_')}.html`,data:dlHtml()});m.className='msg ok';m.textContent='Informe descargado.'}catch(e){m.className='msg no';m.textContent=e?.code==='declined'?'Descarga cancelada.':'No se pudo descargar aquí; use «Copiar informe completo».'}};
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;rev()}};
+$('again').onclick=()=>{const o=store.get();delete o.cur;store.set(o);S=null;view('vSetup');renderHist()};
+$('drill').onclick=()=>{const B=bk();const qs=S.qs.filter((qi,k)=>S.a[k]!==B.items[qi].k);bank=S.b;begin(shuffle(qs),'pra',0,S.d)};
+addEventListener('keydown',e=>{if($('vQuiz').classList.contains('hide')||!S||e.target.matches('select,input')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();if(['a','b','c'].includes(k)){choose(L.indexOf(k.toUpperCase()))}else if(k==='arrowright')go(S.i+1);else if(k==='arrowleft')go(S.i-1);else if(k==='r'&&S.m==='pre'){S.rv[S.i]=!S.rv[S.i];draw()}});
+
+/* arranque */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,bank,mode,v:['vSetup','vCover','vQuiz','vRes'].find(x=>!$(x).classList.contains('hide'))}));
+async function boot(d){
+  d=d||{};if(d.bank&&BANKS[d.bank]){bank=d.bank;$('bk-'+bank).checked=true}
+  setMode(d.mode||'sim');renderHist();renderPkgs();
+  const p=me();if(p.n){$('fN').value=p.n;$('fE').value=p.e||''}
+  setWa();renderCards();renderMine();markPick();
+  await meta().catch(()=>{});await restoreCodes();refreshAccess();
+  const s=d.S||null;
+  if(s&&(s.d||isOpen(s.b))){S=s;S.rv=S.rv||{};bank=S.b;ensure().then(()=>S.done&&S.res?showRes():d.v==='vCover'?showCover():openQuiz())}
+}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

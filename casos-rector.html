@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razonamiento lógico · Rector · BEXUM</title>
+<style>
+:root{color-scheme:light dark;
+--ink:light-dark(#121418,#eef0f4);--mute:light-dark(#5b6170,#a3a9b8);
+--sun:light-dark(#ffd23f,#3a3110);--sunink:light-dark(#121418,#ffe7a0);
+--blue:light-dark(#1f4bb8,#7ea2ff);--blueink:light-dark(#ffffff,#0c1426);
+--red:light-dark(#c81e3a,#ff7a8c);--ok:light-dark(#137a43,#5fd69a);
+--desk:light-dark(#dfe4ec,#0b0e14);--paper:light-dark(#ffffff,#191d27);--line:light-dark(#c9cdd6,#394158);--soft:light-dark(#eef2ff,#1f294a);
+--serif:"Times New Roman",Times,"Liberation Serif",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.hoja{width:min(816px,100% - 20px);margin:22px auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px -22px #000a;padding:clamp(24px,8.5vw,90px) clamp(22px,10vw,96px);font-family:var(--serif);font-size:18px;line-height:1.5}
+.hoja p,.hoja li,.hoja .op span{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.hoja h1{font-size:clamp(28px,5.4vw,40px);line-height:1.1;margin:0 0 8px;text-align:center}
+.hoja h2{font-size:21px;line-height:1.25;margin:26px 0 8px}
+.hoja p{margin:0 0 12px}.hoja ul,.hoja ol{margin:0 0 14px;padding-left:26px}.hoja li{margin-bottom:5px}
+.enc,.pie{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.enc{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:24px}.pie{border-top:1px solid var(--line);padding-top:8px;margin-top:30px}
+table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:16px;line-height:1.3}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}th:first-child,td:first-child{text-align:left}th{background:var(--soft)}
+.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:var(--blueink);font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.hoja{font-size:17px}table{font-size:14px}th,td{padding:5px 4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="espera">
+<style>
+.espera>*:not(#aviso){display:none!important}body:not(.espera)>#aviso{display:none}
+#aviso{padding:20vh 20px;text-align:center;font-size:18px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.16}
+#escudo{position:fixed;inset:0;z-index:70;background:var(--desk);display:grid;place-items:center;text-align:center;padding:24px;font-size:18px}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
+.cara .salir{background:none;border:0;color:inherit;font-size:inherit;padding:8px 0;min-height:44px;margin:-10px 0;font-weight:600;text-decoration:underline}
+</style>
+<p id="aviso">Este simulacro se abre desde la plataforma BEXUM con su código de acceso.</p>
+<div id="wm" aria-hidden="true"></div>
+<div id="escudo" role="alert" hidden><div><b>Contenido protegido</b><p>El cuadernillo se oculta cuando sale de esta ventana. Toque aquí para continuar.</p></div></div>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&display=swap");
+.cara{width:min(816px,100% - 20px);margin:22px auto;background:#ffd23f;color:#121418;border:1px solid var(--line);box-shadow:0 14px 34px -22px #000a;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.cara header{padding:clamp(18px,4.5vw,40px) clamp(20px,6vw,52px) 0}
+.cara .top{display:flex;justify-content:space-between;gap:2px 14px;flex-wrap:wrap;font-weight:600;font-size:clamp(14px,2vw,17px)}
+.cara h1{font-size:clamp(50px,13.5vw,112px);line-height:.88;font-weight:800;letter-spacing:-.03em;margin:clamp(14px,3vw,24px) 0 clamp(14px,3.4vw,28px)}
+.cara .st{font-size:clamp(17px,2.9vw,23px);line-height:1.25;font-weight:600;margin:0;max-width:44ch;text-wrap:balance}
+.cara svg{display:block;width:100%;height:auto}
+.via{fill:none;stroke:#ffd23f;stroke-width:16;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden}
+.via.va{visibility:visible;stroke-dashoffset:0;transition:stroke-dashoffset 2.2s linear}
+.tope{fill:none;stroke:#ff8a98;stroke-width:9;stroke-linecap:round;opacity:0}.tope.va{opacity:1;transition:opacity .2s 2.1s}
+#puerta.va{fill:#ffd23f;transition:fill .3s 2.1s}
+.cara footer{background:#1f4bb8;color:#fff;padding-bottom:clamp(20px,4vw,36px);margin-top:-1px}
+.tres{position:relative;height:56px}.tres button{position:absolute;top:0;width:54px;height:54px;margin-left:-27px;border-radius:50%;border:3px solid #fff;background:#1f4bb8;color:#fff;font-size:25px;font-weight:800;padding:0}
+.tres button[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#121418}.cara button:focus-visible{outline-color:#fff}
+#pista{text-align:center;font-size:18px;line-height:1.3;min-height:2.6em;margin:16px 20px 12px;font-weight:600;text-wrap:balance}
+#abrir{display:block;margin:auto;min-height:52px;padding:10px 26px;border:0;border-radius:10px;background:#fff;color:#121418;font-weight:800;font-size:18px}
+</style>
+<section id="caratula" class="cara" aria-label="Carátula">
+<header><div class="top"><span>BEXUM · Simulacro concurso docente</span><button class="salir" data-salir>Volver a BEXUM</button></div>
+<h1>Decidir con lógica</h1><p class="st">Prueba de razonamiento lógico: 25 casos y 100 decisiones para llegar a la rectoría</p></header>
+<svg viewBox="0 0 800 712" role="img" aria-label="Un colegio en el horizonte y, frente a él, un laberinto con tres entradas: A, B y C">
+<circle cx="640" cy="78" r="58" fill="#fff" opacity=".55"/><path d="M0 214V170q70-46 150-10t150 0 160-14 170 12 170-6v62z" fill="#f2b705"/>
+<rect x="160" y="96" width="480" height="118" fill="#fff"/><path d="M148 96h504l-18-20H166z" fill="#c81e3a"/><rect x="182" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="182" y="160" width="26" height="30" fill="#1f4bb8"/><rect x="226" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="226" y="160" width="26" height="30" fill="#1f4bb8"/><rect x="270" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="270" y="160" width="26" height="30" fill="#1f4bb8"/><rect x="504" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="504" y="160" width="26" height="30" fill="#1f4bb8"/><rect x="548" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="548" y="160" width="26" height="30" fill="#1f4bb8"/><rect x="592" y="112" width="26" height="30" fill="#1f4bb8"/><rect x="592" y="160" width="26" height="30" fill="#1f4bb8"/>
+<rect x="312" y="96" width="176" height="118" fill="#fff"/><path d="M296 98L400 34l104 64z" fill="#c81e3a"/><circle cx="400" cy="74" r="13" fill="#fff"/><path d="M400 66v8l6 4" stroke="#121418" stroke-width="2.5" fill="none"/><rect x="330" y="104" width="14" height="110" fill="#dfe4ec"/><rect x="358" y="104" width="14" height="110" fill="#dfe4ec"/><rect x="428" y="104" width="14" height="110" fill="#dfe4ec"/><rect x="456" y="104" width="14" height="110" fill="#dfe4ec"/>
+<rect id="puerta" x="380" y="140" width="40" height="74" fill="#121418"/><circle cx="412" cy="180" r="3" fill="#ffd23f"/>
+<path d="M400 36V4" stroke="#121418" stroke-width="4"/><path d="M402 4h40l-9 9 9 9h-40z" fill="#1f4bb8"/>
+<rect y="214" width="800" height="498" fill="#1f4bb8"/><polyline class="via" id="viaA" pathLength="1" points="140,712 140,656 192,656 244,656 244,604 192,604 140,604 140,552 140,500 140,448 140,396 88,396 36,396 36,344 36,292 88,292 88,240 140,240 140,292 192,292 192,240 244,240 296,240 348,240 348,292 348,344 400,344 452,344 452,292 504,292 556,292 556,344 556,396 504,396 504,344"/><path class="tope" id="topeA" d="M493 333l22 22m0-22l-22 22"/><polyline class="via" id="viaB" pathLength="1" points="400,712 400,656 452,656 452,604 400,604 348,604 296,604 296,552 296,500 348,500 400,500 400,552 452,552 452,500 452,448 400,448 348,448 296,448 296,396 296,344 296,292 244,292 244,344 192,344 192,396 192,448 244,448 244,500 192,500 192,552 244,552"/><path class="tope" id="topeB" d="M233 541l22 22m0-22l-22 22"/><polyline class="via" id="viaC" pathLength="1" points="660,712 660,656 608,656 608,604 556,604 504,604 504,552 504,500 504,448 556,448 556,500 556,552 608,552 660,552 660,604 712,604 712,656 764,656 764,604 764,552 764,500 712,500 712,448 764,448 764,396 764,344 764,292 764,240 712,240 660,240 608,240 556,240 504,240 452,240 400,240 400,206"/><path d="M10 266h52M62 318v52M62 422v52M10 526h52M10 578h52M10 630h52M114 266v52M62 318h52M62 370h52M62 422h52M114 422v52M114 474v52M114 526v52M62 578h52M114 578v52M166 214v52M114 318h52M114 370h52M166 370v52M166 422v52M166 474v52M166 526v52M114 630h52M218 266v52M166 318h52M218 370v52M166 474h52M166 578h52M166 630h52M218 266h52M270 318v52M218 370h52M270 370v52M270 422v52M270 474v52M218 526h52M270 526v52M218 578h52M270 578v52M270 266h52M322 266v52M322 318v52M322 370v52M270 474h52M322 526v52M270 630h52M322 630v52M374 214v52M374 266v52M322 370h52M322 474h52M322 526h52M322 578h52M374 630v52M426 266v52M374 318h52M374 370h52M374 422h52M374 474h52M426 474v52M374 578h52M374 630h52M426 266h52M478 318v52M426 370h52M478 370v52M426 422h52M478 422v52M478 474v52M478 526v52M426 578h52M478 578v52M478 266h52M478 318h52M530 318v52M478 422h52M530 474v52M530 526v52M478 630h52M530 630v52M530 266h52M582 266v52M582 370v52M530 422h52M582 422v52M582 474v52M530 578h52M582 630v52M582 266h52M634 266v52M634 318v52M582 370h52M582 474h52M582 578h52M634 578v52M634 266h52M686 266v52M634 370h52M634 422h52M686 422v52M686 474v52M634 526h52M686 526v52M634 630h52M686 630v52M686 266h52M738 318v52M686 370h52M738 370v52M686 422h52M738 526v52M686 578h52M738 578v52M738 474h52M10 214V682M790 214V682M10 214H374M426 214H790M10 682H114M166 682H374M426 682H634M686 682H790" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+<footer><div class="tres"><button data-v="A" aria-pressed="false" aria-label="Camino A" style="left:17.5%">A</button><button data-v="B" aria-pressed="false" aria-label="Camino B" style="left:50.0%">B</button><button data-v="C" aria-pressed="false" aria-label="Camino C" style="left:82.5%">C</button></div>
+<p id="pista" aria-live="polite">Tres caminos y uno solo llega. ¿Cuál elige?</p><button id="abrir">Abrir el cuadernillo</button></footer>
+</section>
+
+<style>
+.sub{text-align:center!important;font-size:20px}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin:22px 0}
+.datos div{padding:10px 6px;text-align:center;font-size:15px;line-height:1.25}.datos div+div{border-left:2px solid var(--ink)}
+.datos b{display:block;font-size:30px;line-height:1.1}
+.campo{display:block;margin:20px 0 6px}.campo input{display:block;width:100%;min-height:46px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-size:18px;padding:4px 2px}
+.ini{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-family:system-ui,sans-serif;font-size:16px}
+</style>
+<main id="portada" class="hoja">
+  <div class="enc"><span>BEXUM · Simulacro concurso docente</span><span>Cuadernillo RL-REC</span></div>
+  <h1>Prueba de razonamiento lógico</h1>
+  <p class="sub">Análisis de casos · Cargo: Rector</p>
+  <div class="datos"><div><b>25</b>casos</div><div><b>100</b>preguntas</div><div><b>180</b>minutos</div></div>
+  <h2>Instrucciones para el aspirante</h2>
+  <ol>
+    <li>Cada hoja presenta un caso con su contexto, la situación y cuatro preguntas. Lea el caso completo antes de responder.</li>
+    <li>Cada pregunta tiene tres opciones, A, B y C, y una sola respuesta correcta.</li>
+    <li>Responda solo con la información del caso. Las instituciones, personas, reglas y cifras son ficticias.</li>
+    <li>El tiempo empieza a correr al iniciar y no se detiene, aunque cierre la página. Al terminar, la prueba se entrega sola.</li>
+    <li>Puede cambiar sus respuestas, marcar preguntas para revisarlas y moverse entre casos con la hoja de respuestas.</li>
+    <li>Use papel y lápiz para sus cálculos, sin calculadora ni apuntes. Las respuestas correctas se muestran solo al entregar.</li>
+  </ol>
+  <p>Cada acierto suma un punto. Como referencia, los directivos docentes necesitan mínimo 70 de 100 en la prueba eliminatoria del concurso 2026.</p>
+  <label class="campo">Nombre del aspirante (opcional)<input id="nombre" autocomplete="name" maxlength="80"></label>
+  <div class="ini"><button class="btn" id="iniciar">Iniciar la prueba</button><button class="btn alt" id="nueva" hidden>Descartar y empezar de nuevo</button></div>
+  <div class="pie"><span>Material de práctica. No contiene preguntas oficiales de la CNSC ni del operador.</span></div>
+</main>
+
+<style>
+.barra{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink)}
+.barra>div{max-width:1000px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:8px 16px}
+#reloj{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}#reloj.poco{color:var(--red)}
+#avance{flex:1;font-size:15px;white-space:nowrap}@media(max-width:600px){.barra>div{gap:8px;padding-inline:10px}#reloj{font-size:20px}#avance{font-size:14px}.barra #verhoja,.barra #entregar{padding-inline:8px;font-size:14px}}.barra button{min-height:44px;border-radius:9px;border:2px solid currentColor;background:transparent;font-weight:600;padding:4px 12px;font-size:15px}
+.ctx{margin-bottom:4px}
+.preg{border:0;padding:0;margin:26px 0 0;scroll-margin-top:76px}.preg legend{padding:0;width:100%;float:left;margin-bottom:8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}.preg legend+*{clear:both}
+.op{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:8px 8px 8px 6px;border-radius:8px;cursor:pointer;min-height:46px}
+.op input{position:absolute;opacity:0}.op b{width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
+.op span{padding-top:2px}.op:has(input:checked){background:var(--soft)}.op:has(input:checked) b{background:var(--ink);color:var(--paper)}.op:has(input:focus-visible){outline:3px solid var(--blue)}
+.rev{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:16px;color:var(--mute);cursor:pointer;margin-left:6px}.rev input{width:20px;height:20px;accent-color:var(--blue)}
+.nav{width:min(816px,100% - 20px);margin:0 auto 40px;display:flex;justify-content:space-between;gap:10px}
+.fig{margin:4px 0 16px}.fig figcaption{font-size:16px;text-align:center;margin-top:6px}
+.aulas{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr))}.aulas div{border:1.5px solid var(--ink);padding:16px 2px;text-align:center;margin-left:-1.5px;line-height:1.2}.aulas div:first-child{background:var(--sun);color:var(--sunink);padding-inline:8px}
+.bars div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin:5px 0;font-size:16px}.bars i{display:block;background:var(--blue);height:20px;min-width:3px}.bars span{display:flex;gap:7px;align-items:center;line-height:1}
+</style>
+<div id="examen" hidden>
+  <div class="barra"><div><span id="reloj" role="timer">180:00</span><span id="avance"></span><button id="verhoja">Respuestas</button><button id="entregar">Entregar</button></div></div>
+  <main id="caso" class="hoja"></main>
+  <div class="nav"><button class="btn alt" id="ant">Caso anterior</button><button class="btn" id="sig">Caso siguiente</button></div>
+</div>
+
+<style>
+.nota{text-align:center;margin:10px 0 4px}.nota b{font-size:76px;line-height:1}.nota span{font-size:22px}
+.vere{text-align:center!important;font-size:20px}
+.parte{margin:12px 0}.parte div{display:flex;justify-content:space-between;gap:10px}.riel{height:16px;border:1px solid var(--line);position:relative}.riel i{display:block;height:100%;background:var(--blue)}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif;font-size:15px;margin:10px 0}.filtro button{min-height:44px;border:2px solid var(--line);background:transparent;border-radius:9px;padding:4px 14px}.filtro button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+.rq{margin:18px 0}.rq .bien{color:var(--ok);font-weight:700}.rq .mal{color:var(--red);font-weight:700}.rq ul{list-style:none;padding-left:8px}.rq li.k{font-weight:700}
+.just{background:var(--soft);padding:10px 14px}
+</style>
+<main id="resultado" class="hoja" hidden></main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:min(620px,calc(100% - 20px));max-height:88vh;padding:20px}dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 6px;font-size:21px}.pies{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#burb{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+#burb button{min-height:46px;border:1.5px solid var(--line);background:transparent;border-radius:8px;padding:2px;line-height:1.15;font-size:14px}#burb button b{display:block;font-size:16px}#burb button.si{background:var(--soft);border-color:var(--blue)}#burb button.mr{border:3px dashed var(--red)}
+</style>
+<dialog id="dhoja" aria-labelledby="th"><h2 id="th">Hoja de respuestas</h2><p>Toque un número para ir a la pregunta. El borde rojo punteado indica que la marcó para revisar.</p><div id="burb"></div><div class="pies"><button class="btn" data-cierra>Volver a la prueba</button><button class="btn alt" data-salir>Salir (el tiempo sigue corriendo)</button></div></dialog>
+<dialog id="dfin" aria-labelledby="tf"><h2 id="tf">¿Entregar la prueba?</h2><p id="faltan"></p><div class="pies"><button class="btn" id="si">Sí, entregar</button><button class="btn alt" data-cierra>Seguir respondiendo</button></div></dialog>
+
+<script>
+function inicio(PARTES,CASOS,PF){
+const $=i=>document.getElementById(i),L='ABC',MIN=180,CL='bexum-rlr-v1',Q=CASOS.flatMap(c=>c.q.map(q=>({...q,c})));
+const esc=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const vacio=()=>({nombre:'',ini:0,fin:0,i:0,r:{},m:{}});
+let S=vacio(),tic,filtro='todas';
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(S))}catch(e){}};
+const barras=(a,m,t)=>`<figure class="fig"><div class="bars">${a.map(([n,v,u])=>`<div>${n}<span><i style="width:${v/m*75}%"></i>${v}${u}</span></div>`).join('')}</div><figcaption>${t}</figcaption></figure>`;
+const FIG={
+ 9:'<figure class="fig"><div class="aulas"><div>Rampa</div>'+[1,2,3,4].map(n=>`<div>Aula ${n}</div>`).join('')+'</div><figcaption>Ubicación de las aulas</figcaption></figure>',
+ 12:barras([['Mantenimiento',30,' %'],['Material',25,' %'],['Servicios',20,' %']],30,'Distribución aprobada; el resto es para proyectos'),
+ 13:'<table><thead><tr><th>Grupo</th><th>Estudiantes</th><th>Promedio</th><th>Más de 65 puntos</th></tr></thead><tbody><tr><td>11A</td><td>30</td><td>60</td><td>12</td></tr><tr><td>11B</td><td>20</td><td>50</td><td>8</td></tr></tbody></table>',
+ 19:barras([['Semana 1',3,''],['Semana 2',7,''],['Semana 3',15,''],['Semana 4',31,'']],31,'Mentores registrados por semana')};
+const cuerpo=c=>`<p class="ctx"><b>Contexto.</b> ${c.ctx}</p><h2>Situación</h2>${c.sit}${FIG[c.n]||''}`;
+const hechas=()=>Object.keys(S.r).length;
+function avance(){$('avance').textContent=`${hechas()} de 100`}
+function ver(p){['portada','examen','resultado'].forEach(x=>$(x).hidden=x!==p);$('caratula').hidden=p!=='portada'}
+function caso(foco){
+ const c=CASOS[S.i];
+ $('caso').innerHTML=`<div class="enc"><span>Parte ${c.p+1}. ${PARTES[c.p]}</span><span>Cuadernillo RL-REC</span></div>
+ <h2 style="margin-top:0;font-size:25px" tabindex="-1" id="tc">Caso ${c.n}. ${c.t}</h2>${cuerpo(c)}
+ <h2>Responda las preguntas ${c.q[0].n} a ${c.q[3].n} de acuerdo con el caso</h2>
+ ${c.q.map(q=>`<fieldset class="preg" id="p${q.n}"><legend><b>${q.n}.</b> ${q.e}</legend><div>${q.o.map((o,i)=>`<label class="op"><input type="radio" name="r${q.n}" value="${L[i]}" ${S.r[q.n]===L[i]?'checked':''}><b>${L[i]}</b><span>${o}</span></label>`).join('')}<label class="rev"><input type="checkbox" data-m="${q.n}" ${S.m[q.n]?'checked':''}>Marcar para revisar</label></div></fieldset>`).join('')}
+ <div class="pie"><span>${esc(S.nombre||'BEXUM')}</span><span>Página ${S.i+1} de ${CASOS.length}</span></div>`;
+ $('ant').disabled=!S.i;$('sig').textContent=S.i===CASOS.length-1?'Entregar la prueba':'Caso siguiente';avance();
+ if(foco)$('p'+foco).scrollIntoView();else{scrollTo(0,0);$('tc').focus({preventScroll:true})}
+}
+function ir(i,f){S.i=i;guarda();caso(f)}
+function reloj(){
+ const s=Math.max(0,Math.ceil((S.ini+MIN*60000-Date.now())/1000));
+ $('reloj').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('reloj').classList.toggle('poco',s<600);
+ if(!s)entregar(S.ini+MIN*60000);
+}
+function empezar(){ver('examen');caso();clearInterval(tic);tic=setInterval(reloj,1000);reloj()}
+function entregar(t){clearInterval(tic);document.querySelectorAll('dialog[open]').forEach(d=>d.close());S.fin=t||Date.now();guarda();parent.postMessage({t:'fin',s:Q.filter(q=>S.r[q.n]===q.k).length},'*');resultado();scrollTo(0,0)}
+function resultado(){
+ ver('resultado');
+ const ok=q=>S.r[q.n]===q.k,n=Q.filter(ok).length,min=Math.min(MIN,Math.max(1,Math.round((S.fin-S.ini)/60000)));
+ $('resultado').innerHTML=`<div class="enc"><span>BEXUM · Informe de resultados</span><span>Cuadernillo RL-REC</span></div>
+ <h1>Resultado del simulacro</h1>${S.nombre?`<p class="sub">${esc(S.nombre)}</p>`:''}
+ <div class="nota"><b>${n}</b> <span>de 100</span></div>
+ <p class="vere">${n>=70?'Alcanza el mínimo de referencia de 70 puntos.':`Le faltan ${70-n} puntos para el mínimo de referencia de 70.`}</p>
+ <p class="sub" style="font-size:17px">Respondió ${hechas()} preguntas en ${min} ${min===1?'minuto':'minutos'}.</p>
+ <h2>Resultado por parte</h2>${PARTES.map((p,i)=>{const a=Q.filter(q=>q.c.p===i&&ok(q)).length;return`<div class="parte"><div><span>${i+1}. ${p}</span><b>${a} de 20</b></div><div class="riel"><i style="width:${a*5}%"></i></div></div>`}).join('')}
+ <h2>Revisión con justificaciones</h2><div class="filtro">${[['todas','Todas'],['mal','Por mejorar'],['bien','Correctas']].map(([v,t])=>`<button data-f="${v}" aria-pressed="${filtro===v}">${t}</button>`).join('')}</div>
+ ${CASOS.map(c=>{const qs=c.q.filter(q=>filtro==='todas'||ok(q)===(filtro==='bien'));return qs.length?`<details><summary>Caso ${c.n}. ${c.t} (${c.q.filter(ok).length} de 4)</summary>${cuerpo(c)}${qs.map(q=>`<div class="rq"><p><b>${q.n}.</b> ${q.e}</p><ul>${q.o.map((o,i)=>`<li class="${L[i]===q.k?'k':''}">${L[i]}. ${o}</li>`).join('')}</ul><p class="${ok(q)?'bien':'mal'}">${ok(q)?'Correcta: '+q.k:(S.r[q.n]?'Usted respondió '+S.r[q.n]:'Sin responder')+'. La correcta es '+q.k}</p><p class="just"><b>Justificación.</b> ${q.j}</p></div>`).join('')}</details>`:''}).join('')||'<p>No hay preguntas en este grupo.</p>'}
+ <div class="ini"><button class="btn" data-informe>Enviar informe a mi correo</button><button class="btn alt" id="otra">Presentar de nuevo</button><button class="btn alt" data-salir>Volver a BEXUM</button></div><div class="pie"><span>Material de práctica. El puntaje no predice el resultado oficial.</span></div>`;
+}
+document.querySelector('.tres').onclick=e=>{const v=e.target.dataset.v;if(!v)return;
+ document.querySelectorAll('.tres button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ document.querySelectorAll('#caratula .va').forEach(x=>x.classList.remove('va'));$('via'+v).getBoundingClientRect();
+ [$('via'+v),$(v==='C'?'puerta':'tope'+v)].forEach(x=>x.classList.add('va'));
+ $('pista').textContent=v==='C'?'El camino C llega a la rectoría. Ahora, a resolver los casos.':`El camino ${v} se cierra. Descártelo y pruebe otro.`};
+$('abrir').onclick=()=>$('portada').scrollIntoView();
+$('iniciar').onclick=()=>{if(!S.ini){S=vacio();S.ini=Date.now()}S.nombre=$('nombre').value.trim();guarda();empezar()};
+$('nueva').onclick=()=>{S=vacio();guarda();portada()};
+$('ant').onclick=()=>ir(S.i-1);
+const pide=()=>{const f=100-hechas(),m=Object.keys(S.m).length;$('faltan').textContent=(f?`Tiene ${f} ${f===1?'pregunta':'preguntas'} sin responder. `:'Respondió todas las preguntas. ')+(m?`Marcó ${m} para revisar. `:'')+'Después de entregar no podrá cambiar las respuestas.';$('dfin').showModal()};
+$('sig').onclick=()=>S.i<CASOS.length-1?ir(S.i+1):pide();
+$('entregar').onclick=pide;$('si').onclick=()=>entregar();
+$('verhoja').onclick=()=>{$('burb').innerHTML=Q.map(q=>`<button data-n="${q.n}" class="${S.r[q.n]?'si':''} ${S.m[q.n]?'mr':''}" aria-label="Pregunta ${q.n}, ${S.r[q.n]?'respuesta '+S.r[q.n]:'sin responder'}${S.m[q.n]?', marcada para revisar':''}">${q.n}<b>${S.r[q.n]||'–'}</b></button>`).join('');$('dhoja').showModal()};
+$('burb').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const n=+b.dataset.n;$('dhoja').close();ir(Math.floor((n-1)/4),n)}};
+$('caso').onchange=e=>{const t=e.target;if(t.dataset.m){t.checked?S.m[t.dataset.m]=1:delete S.m[t.dataset.m]}else S.r[t.name.slice(1)]=t.value;guarda();avance()};
+$('resultado').onclick=e=>{const f=e.target.dataset.f;if(f){const y=scrollY;filtro=f;resultado();scrollTo(0,y)}else if(e.target.id==='otra'){const n=S.nombre;S=vacio();S.nombre=n;guarda();portada()}};
+document.querySelectorAll('[data-cierra]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function portada(){clearInterval(tic);ver('portada');$('nombre').value=S.nombre;$('iniciar').textContent=S.ini?'Continuar la prueba':'Iniciar la prueba';$('nueva').hidden=!S.ini;scrollTo(0,0)}
+function arranca(d){
+ if(d&&d.S)S=d.S;else try{S={...vacio(),...JSON.parse(localStorage.getItem(CL)||'{}')}}catch(e){}
+ if(S.fin)resultado();else if(S.ini&&Date.now()>=S.ini+MIN*60000)entregar(S.ini+MIN*60000);else if(d&&d.S&&S.ini)empezar();else portada();
+}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S:{...S,nombre:S.nombre||$('nombre').value}}));
+if(h?.ready)h.ready(arranca);else arranca(h?.data);
+$('nombre').value=S.nombre||PF.n||'';
+const env=(t,x)=>parent.postMessage({t,...x},'*');
+document.addEventListener('click',e=>{if(e.target.closest('[data-salir]'))env('salir');if(e.target.closest('[data-informe]'))env('informe',{r:S.r,ini:S.ini,fin:S.fin})});
+const E=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('wm').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240"><g transform="rotate(-24 210 120)" font-family="Arial,sans-serif" font-weight="700" fill="#7a7f8c" text-anchor="middle"><text x="210" y="112" font-size="17">${E(PF.n+' · '+PF.e)}</text><text x="210" y="136" font-size="13">${E('BEXUM · SC-…'+PF.c+' · '+new Date().toLocaleDateString('es-CO'))}</text></g></svg>`)}")`;
+const esc2=on=>$('escudo').hidden=!on,campo=t=>t?.closest?.('input');
+for(const v of['copy','cut','contextmenu','dragstart','selectstart'])document.addEventListener(v,e=>{if(!campo(e.target))e.preventDefault()},true);
+addEventListener('blur',()=>esc2(true));addEventListener('focus',()=>esc2(false));addEventListener('beforeprint',()=>esc2(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)esc2(true)});$('escudo').onclick=()=>esc2(false);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['p','s','c','x','a','u'].includes(e.key.toLowerCase())&&!campo(e.target))e.preventDefault()},true);
+addEventListener('keyup',e=>{if(e.key==='PrintScreen')esc2(true)},true);
+}
+if(parent!==self){let ya=0;addEventListener('message',e=>{if(e.source!==parent||e.data?.t!=='abrir'||ya)return;ya=1;document.body.classList.remove('espera');inicio(e.data.partes,e.data.casos,e.data.perfil)});parent.postMessage({t:'listo'},'*')}
+</script>
+</body>
+</html>

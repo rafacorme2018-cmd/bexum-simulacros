@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BEXUM · Simulacros concurso docente</title>
-<meta name="claude:search" content="Página web de BEXUM: simulacro virtual en forma de cuadernillo para preparar la prueba escrita del concurso de méritos docente y directivo docente en Colombia, con 23 pruebas ilustradas: pedagógica, rector, coordinador y áreas específicas. El docente se registra, pide precios por WhatsApp, activa con un código el simulacro que compró y recibe un informe de resultados con justificaciones. Incluye 4 pruebas de aptitudes y competencias básicas de 140 preguntas (matemáticas, primaria, directivo y orientador). Preguntas con Opción A, B y C en hoja tipo Word.">
+<meta name="claude:search" content="Página web de BEXUM: simulacro virtual en forma de cuadernillo para preparar la prueba escrita del concurso de méritos docente y directivo docente en Colombia, con 25 pruebas ilustradas: pedagógica, rector, coordinador y áreas específicas. El docente se registra, pide precios por WhatsApp, activa con un código el simulacro que compró y recibe un informe de resultados con justificaciones. Incluye 4 pruebas de aptitudes y competencias básicas de 140 preguntas (matemáticas, primaria, directivo y orientador). Preguntas con Opción A, B y C en hoja tipo Word.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="art.js"></script>
@@ -259,6 +259,8 @@ body.guard img,body.guard svg{-webkit-user-drag:none}
 .pick label{position:relative}
 .pick .badge{position:absolute;top:8px;right:8px;font-family:Outfit,sans-serif;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
 .pick label.open .badge{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pick label{padding-top:34px}.gh{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:10px;margin-top:14px}.gh:first-child{margin-top:0}.gh h3{font-size:clamp(21px,2.6vw,26px);text-align:left}.gh p{color:var(--mute);font-size:15px;margin-top:3px}
+#marco{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:var(--desk)}
 .lock{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--soft);border-radius:16px;padding:16px;margin-top:6px}
 .lock svg{width:64px;height:64px}
 .lock p{margin:6px 0 10px}
@@ -340,11 +342,11 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
         <h1>Su plaza docente se gana pregunta a pregunta</h1>
         <p class="lead">Un cuadernillo virtual con preguntas como las de la prueba escrita de la CNSC. Resuelva, equivóquese aquí y no el día del examen, y aprenda de la justificación de cada respuesta.</p>
         <div class="facts">
-          <div><b>10.060</b><span>preguntas con justificación</span></div>
-          <div><b>120</b><span>competencias evaluadas</span></div>
+          <div><b>10.260</b><span>preguntas con justificación</span></div>
+          <div><b>125</b><span>competencias evaluadas</span></div>
           <div><b>A · B · C</b><span>única respuesta</span></div>
         </div>
-        <div class="cta"><a class="btn" href="#catalogo">Ver los 23 simulacros</a><button class="btn alt" type="button" id="heroPrices">Ver precios</button><a class="btn wa" id="heroWa" href="#acceso" target="_blank" rel="noopener">Comprar por WhatsApp</a></div>
+        <div class="cta"><a class="btn" href="#catalogo">Ver los 25 simulacros</a><button class="btn alt" type="button" id="heroPrices">Ver precios</button><a class="btn wa" id="heroWa" href="#acceso" target="_blank" rel="noopener">Comprar por WhatsApp</a></div>
         <p class="quote" id="quote"></p>
       </div>
       <div class="art">
@@ -484,9 +486,9 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
   <section class="band cat" id="catalogo">
     <div class="wrap">
       <h2>Elija el simulacro de su cargo y su área</h2>
-      <p class="lead" style="max-width:70ch">Cada simulacro es un cuadernillo ilustrado de preguntas tipo A, B y C (500 por banco; 140 en las pruebas de aptitudes y competencias básicas), con la justificación de cada respuesta y el resultado por competencia. Se habilita cuando confirmamos su pago.</p>
+      <p class="lead" style="max-width:70ch">Están organizados por cargo, y cada uno indica cuántas preguntas trae. Todos son cuadernillos ilustrados de preguntas tipo A, B y C, con la justificación de cada respuesta y el resultado por competencia. Se habilita cuando confirmamos su pago.</p>
       <div class="cards" id="cards"></div>
-      <p class="small" style="margin-top:16px">Una prueba docente cuesta $70.000 y una de directivos (rector o coordinador), $80.000. Pedagógica + su área: $90.000. Rector + Coordinador: $100.000. Aptitudes y competencias básicas: $70.000 (docentes) y $80.000 (directivos).</p>
+      <p class="small" style="margin-top:16px">Una prueba docente cuesta $70.000 y una de directivos (rector o coordinador), $80.000. Pedagógica + su área: $90.000. Rector + Coordinador: $100.000. Aptitudes y competencias básicas: $70.000 (docentes) y $80.000 (directivos). Razonamiento lógico para rector o coordinador (100 preguntas): consulte el precio por WhatsApp.</p>
     </div>
   </section>
 
@@ -538,6 +540,12 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
           <label><input type="radio" name="bank" id="bk-coo" value="coo">
             <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="46" rx="5" fill="#137a43"/><rect x="20" y="3" width="16" height="8" rx="2" fill="#121418"/><circle cx="22" cy="24" r="5" fill="#fff"/><circle cx="36" cy="24" r="5" fill="#fff"/><path d="M14 40 q8-10 16 0 M28 40 q8-10 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>
             <span><b>Coordinador</b><small>Directivo docente · 500 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-rlr" value="rlr">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#1f4bb8"/><path d="M28 9l11 8H17z" fill="#c81e3a"/><path d="M12 22h12M32 22h12M12 22v24M44 22v24M20 30v16M20 30h8v8M36 28v10h-8M28 46h8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 22v4h12v20" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b>Rector: razonamiento lógico</b><small>Directivo docente · 25 casos y 100 preguntas</small></span></label>
+          <label><input type="radio" name="bank" id="bk-rlc" value="rlc">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#c81e3a"/><g fill="#fff"><rect x="11" y="11" width="15" height="15" rx="3"/><rect x="30" y="11" width="15" height="15" rx="3"/><rect x="11" y="30" width="15" height="15" rx="3"/></g><rect x="30" y="30" width="15" height="15" rx="3" fill="#ffd23f"/><circle cx="18.500" cy="18.500" r="4" fill="#1f4bb8"/><path d="M37.500 14l5 9h-10z" fill="#c81e3a"/><rect x="15" y="34" width="7" height="7" fill="#121418"/><text x="37.500" y="42" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#121418">?</text></svg>
+            <span><b>Coordinador: razonamiento lógico</b><small>Directivo docente · 25 casos y 100 preguntas</small></span></label>
           <label><input type="radio" name="bank" id="bk-mat" value="mat">
             <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#c81e3a"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M12 18h12M18 12v12M32 18h12M13 33l10 10M23 33l-10 10M32 36h12M32 42h12"/></g></svg>
             <span><b>Matemáticas</b><small>Área específica · 500 preguntas</small></span></label>
@@ -599,7 +607,7 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
             <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="10" fill="#c2255c"/><circle cx="28" cy="28" r="16" fill="#fff"/><path d="M28 14 l5 14 -5 14 -5-14z" fill="#ffd23f" stroke="#121418" stroke-width="1.5"/></svg>
             <span><b>Aptitudes · Docente orientador</b><small>Docente orientador · 140 preguntas</small></span></label>
         </div>
-        <p class="soon">Los simulacros activos tienen la marca «Activo». 23 bancos disponibles: prueba pedagógica, directivos (rector y coordinador), 16 áreas específicas (500 preguntas cada uno) y 4 pruebas de aptitudes y competencias básicas de 140 preguntas, todas con preguntas tipo A, B, C con justificación.</p>
+        <p class="soon">Los simulacros activos tienen la marca «Activo». 25 pruebas disponibles: pedagógica, rector, coordinador y 16 áreas específicas, de 500 preguntas cada una; 4 de aptitudes y competencias básicas, de 140 preguntas, y 2 de razonamiento lógico por casos, para rector y coordinador, de 100 preguntas. Todas tienen preguntas tipo A, B y C con justificación.</p>
       </div>
 
       <div class="two">
@@ -617,6 +625,7 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
               <button class="btn" type="button" disabled style="width:100%;margin-bottom:10px;opacity:.55;cursor:not-allowed">Resolver el simulacro · se habilita al confirmar su pago</button>
               <div class="actions" style="margin-top:0"><button class="btn" type="button" id="buy">Comprar este simulacro</button></div></div>
           </div>
+          <div id="casoBox" class="hide"><p>Esta prueba se presenta completa: 25 casos, 100 preguntas y 180 minutos. El tiempo empieza al pulsar «Iniciar la prueba» y no se detiene. Si ya la había empezado, sus respuestas siguen guardadas en este navegador.</p><div class="actions"><button class="btn" type="button" id="goCaso">Abrir la prueba</button></div></div>
           <div id="modeBox">
           <div class="seg" role="group" aria-label="Modo">
             <button type="button" id="mSim" aria-pressed="true">Simulacro</button>
@@ -836,7 +845,7 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
 <div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
   <div class="dlg">
     <h2 id="ovT">Precios de los simulacros</h2>
-    <p>Cada simulacro trae 500 preguntas con justificación (140 en las pruebas de aptitudes), modo simulacro con tiempo, práctica por competencia, modo presentación y su informe de resultados.</p>
+    <p>Cada simulacro trae 500 preguntas con justificación (140 en las pruebas de aptitudes), modo simulacro con tiempo, práctica por competencia, modo presentación y su informe de resultados. Los de razonamiento lógico traen 25 casos y 100 preguntas en un cuadernillo con tiempo límite.</p>
     <div class="plist" id="plist"></div>
     <p class="pay"><b>Forma de pago:</b> consigne por <b>Nequi al 314 606 6202</b> y envíe el comprobante por WhatsApp al mismo número. Le respondemos con su código de acceso.</p>
     <p class="small">Valores en pesos colombianos: $70.000 por prueba docente, $80.000 por prueba de directivos, $90.000 pedagógica + su área y $100.000 rector + coordinador.</p>
@@ -853,6 +862,8 @@ const BANKS={
   ped:{file:'data/ped.json',name:'Prueba pedagógica',who:'Docentes de aula · Todas las áreas y niveles'},
   rec:{file:'data/rec.json',name:'Rector',who:'Directivos docentes · Cargo de rector'},
   coo:{file:'data/coo.json',name:'Coordinador',who:'Directivos docentes · Cargo de coordinador'},
+  rlr:{file:'data/rlr.json',name:'Rector: razonamiento lógico',who:'Directivos docentes · Análisis de 25 casos'},
+  rlc:{file:'data/rlc.json',name:'Coordinador: razonamiento lógico',who:'Directivos docentes · Análisis de 25 casos'},
   mat:{file:'data/mat.json',name:'Matemáticas',who:'Área específica · Docentes de básica secundaria y media'},
   len:{file:'data/len.json',name:'Lengua castellana',who:'Área específica · Humanidades y lengua castellana'},
   soc:{file:'data/soc.json',name:'Ciencias sociales',who:'Área específica · Ciencias sociales, historia, geografía, constitución y democracia'},
@@ -875,6 +886,11 @@ const BANKS={
   abo:{file:'data/abo.json',name:"Aptitudes · Docente orientador",who:"Prueba de aptitudes y competencias básicas · Docente orientador"}
 };
 const DESC={
+ 'Razonamiento deductivo':['Aplica reglas, condiciones y silogismos a situaciones escolares y distingue lo que se concluye con certeza de lo que solo es posible.','Repase condición necesaria y suficiente, la contrapositiva, los cuantificadores (todos, algunos, ninguno) y las mayorías de votación.'],
+ 'Orden y asignación':['Organiza turnos, responsables, reuniones y espacios respetando varias condiciones a la vez.','Dibuje una tabla o una línea de turnos, ubique primero las condiciones fijas y descarte las opciones que incumplen alguna.'],
+ 'Razonamiento cuantitativo en la gestión':['Resuelve problemas de porcentajes, promedios, conjuntos y proporciones con datos de la institución.','Practique porcentajes sucesivos, promedio ponderado, diagramas de Venn y proporcionalidad, y verifique cada cuenta.'],
+ 'Análisis de argumentos':['Reconoce supuestos, falacias y patrones, y evalúa si la evidencia sustenta una conclusión.','Repase causa y correlación, falso dilema, ataque a la persona, razonamiento circular y muestras representativas.'],
+ 'Decisión directiva':['Prioriza y decide con criterios publicados, reglas y datos, y reconoce los límites de una estimación.','Practique matrices ponderadas, costo por resultado y la aplicación de reglas con excepciones.'],
  'Desarrollo infantil y dimensiones del desarrollo':['Comprende el desarrollo integral del niño en sus dimensiones corporal, cognitiva, comunicativa, socioafectiva, ética, estética y espiritual, y los hitos esperados en la primera infancia.','Repase Piaget, Vygotsky, Erikson y Bowlby, las dimensiones de los lineamientos de preescolar (1998) y la Ley 1804 de 2016 (De Cero a Siempre).'],
  'Lenguaje, comunicación y literatura en la primera infancia':['Promueve la oralidad, la exploración del lenguaje escrito y el disfrute de la literatura infantil desde los primeros años.','Estudie el documento 23 (Literatura en la educación inicial), la lectura en voz alta, la escritura emergente y el papel del juego simbólico en el lenguaje.'],
  'Pensamiento lógico-matemático y exploración del medio':['Favorece la construcción del número, la clasificación, la seriación, las nociones espaciales y la indagación del entorno natural y social.','Repase las nociones prenuméricas de Piaget, el conteo, la exploración del medio (documento 24) y las preguntas que despiertan curiosidad científica.'],
@@ -1007,6 +1023,12 @@ const CFG={
   price:{i:'$70.000',r:'$80.000',d:'$90.000',dir:'$100.000',all:''},
   ab:{abm:'$70.000',abp:'$70.000',abd:'$80.000',abo:'$70.000'}  // pruebas de aptitudes y competencias básicas (140 preguntas)  // i: prueba docente; r: prueba directiva (rector o coordinador)
 };
+CFG.rl={rlr:'',rlc:''};  // precio de los simulacros de razonamiento lógico (100 preguntas). Vacío = «Consultar precio»
+const CASOSP={rlr:'casos-rector.html',rlc:'casos-coordinador.html'},RL=id=>!!CASOSP[id],PRL=id=>CFG.rl[id]||'Consultar precio';
+const GRUPOS=[['Directivos docentes','Rector, coordinador y director rural',['rec','coo','abd']],
+  ['Directivos docentes: razonamiento lógico por casos','25 casos y 100 preguntas para cada cargo, en 180 minutos',['rlr','rlc']],
+  ['Docentes: prueba pedagógica y de área','500 preguntas cada una. La pedagógica sirve para todas las áreas y niveles',['ped','mat','len','soc','nat','ing','fil','lec','pre','pri','efi','art','tec','rel','eti','ori','apo']],
+  ['Docentes: aptitudes y competencias básicas','Prueba completa de 140 preguntas por cargo',['abm','abp','abo']]];
 const L=['A','B','C'];
 const ctx=(it,fold)=>{let h='';if(it.t){const p=it.t.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join('');
   h+=fold?`<details><summary>Ver el texto base</summary><div class="tb">${p}</div></details>`:`<div class="tb"><b>Lea el siguiente texto y responda la pregunta.</b>${p}</div>`}
@@ -1077,7 +1099,7 @@ async function showComps(){
   const B=await meta().then(m=>({comp:m[bank].comp,cnt:m[bank].cnt})).catch(e=>{$('loadMsg').textContent='No se pudo cargar la información de la prueba. Recargue la página.';return null});
   if(!B)return;
   $('bArt').innerHTML=ART(bank,{alt:'Ilustración de '+BANKS[bank].name});
-  const op=isOpen(bank);$('lockBox').classList.toggle('hide',op);$('modeBox').classList.toggle('hide',!op);
+  const op=isOpen(bank);$('lockBox').classList.toggle('hide',op);$('modeBox').classList.toggle('hide',!op||RL(bank));$('casoBox').classList.toggle('hide',!op||!RL(bank));
   $('lockT').textContent=`${BANKS[bank].name}: simulacro bloqueado`;
   $('compTitle').textContent=`Competencias evaluadas · ${BANKS[bank].name}`;
   $('comps').innerHTML=B.comp.map((c,i)=>{const n=B.cnt[i];
@@ -1245,7 +1267,7 @@ function rev(){
 
 
 /* ===== textos de la prueba real ===== */
-const AB=id=>/^ab[mpdo]$/.test(id);const DIR=id=>id==='rec'||id==='coo'||id==='abd';const PASS=id=>DIR(id)?70:60;
+const AB=id=>/^ab[mpdo]$/.test(id);const DIR=id=>RL(id)||id==='rec'||id==='coo'||id==='abd';const PASS=id=>DIR(id)?70:60;
 function testInfo(id,n){
   const m=META&&META[id],tot=m?m.cnt.reduce((s,x)=>s+x,0):500,nc=m?m.comp.length:0;
   const kind=DIR(id)?'directivos docentes':'docentes de aula';
@@ -1263,17 +1285,18 @@ function testInfo(id,n){
 const lic=()=>{const p=me();return p.n?`Cuadernillo de ${p.n}${p.e?' · '+p.e:''}`:''};
 
 /* ===== paquetes, precios y WhatsApp ===== */
-const AREAS=Object.keys(BANKS).filter(x=>!['ped','rec','coo'].includes(x)&&!AB(x));
+const AREAS=Object.keys(BANKS).filter(x=>!['ped','rec','coo'].includes(x)&&!RL(x)&&!AB(x));
 function pkgs(){const P=[];
   if(CFG.price.all)P.push({id:'all',g:'Paquetes',t:'Todos los simulacros (19 pruebas)',pr:CFG.price.all});
   P.push({id:'dir',g:'Paquetes',t:'Directivos docentes: Rector + Coordinador',pr:CFG.price.dir});
   for(const a of AREAS)P.push({id:'d-'+a,g:'Docente de aula: prueba pedagógica + su área',t:`Prueba pedagógica + ${BANKS[a].name}`,pr:CFG.price.d});
-  for(const b of Object.keys(BANKS).filter(x=>!AB(x)))P.push({id:'i-'+b,g:'Un solo simulacro',t:BANKS[b].name,pr:DIR(b)?CFG.price.r:CFG.price.i});
+  for(const b of Object.keys(BANKS).filter(x=>!AB(x)&&!RL(x)))P.push({id:'i-'+b,g:'Un solo simulacro',t:BANKS[b].name,pr:DIR(b)?CFG.price.r:CFG.price.i});
   for(const b of Object.keys(BANKS).filter(AB))P.push({id:'i-'+b,g:'Aptitudes y competencias básicas · 140 preguntas',t:BANKS[b].name,pr:CFG.ab[b]});
+  for(const b of Object.keys(CASOSP))P.push({id:'i-'+b,g:'Razonamiento lógico por casos · 100 preguntas',t:BANKS[b].name,pr:PRL(b)});
   return P}
 const pkgName=id=>(pkgs().find(p=>p.id===id)||{}).t||({apt:'Las 4 pruebas de aptitudes y competencias básicas'}[id])||'';
 function waText(){const p=me(),sel=$('fP').value;
-  return `Hola, soy ${p.n||$('fN').value||'docente'}${(p.e||$('fE').value)?' ('+(p.e||$('fE').value)+')':''}. Quiero comprar el simulacro: ${pkgName(sel)}. Voy a pagar por Nequi al ${CFG.nequi}. Le envío el comprobante por aquí.`}
+  return `Hola, soy ${p.n||$('fN').value||'docente'}${(p.e||$('fE').value)?' ('+(p.e||$('fE').value)+')':''}. Quiero comprar el simulacro: ${pkgName(sel)}. ${RL(sel.slice(2))&&!CFG.rl[sel.slice(2)]?`Por favor, confírmeme el precio para pagar por Nequi al ${CFG.nequi}.`:`Voy a pagar por Nequi al ${CFG.nequi}. Le envío el comprobante por aquí.`}`}
 const waUrl=t=>CFG.wa?`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`:'';
 function setWa(){const u=waUrl(waText());
   for(const id of ['waBuy','ovWa','heroWa']){const a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled')}else{a.href='#acceso';a.setAttribute('aria-disabled','true')}}
@@ -1288,26 +1311,27 @@ function renderPrices(){
     ['dir','Directivos docentes','Rector + Coordinador. 1.000 preguntas.',''],
     ['i','Aptitudes y competencias básicas','Prueba completa de 140 preguntas por cargo: Matemáticas, Básica primaria o Docente orientador. La de Directivo docente cuesta $80.000.',''],
     ['all','Todos los simulacros','Las 19 pruebas: 17 de docentes ($70.000 c/u) + 2 de directivos ($80.000 c/u). 9.500 preguntas.','']].filter(x=>CFG.price[x[0]])
-   .map(([k,t,d,c])=>`<div class="${c}"><b>${t}</b><strong>${esc(CFG.price[k])}</strong><small>${d}</small></div>`).join('')}
+   .map(([k,t,d,c])=>`<div class="${c}"><b>${t}</b><strong>${esc(CFG.price[k])}</strong><small>${d}</small></div>`).join('')+Object.keys(CASOSP).map(b=>`<div><b>${esc(BANKS[b].name)}</b><strong style="font-size:19px">${esc(PRL(b))}</strong><small>25 casos y 100 preguntas en 180 minutos.</small></div>`).join('')}
 function openPrices(){renderPrices();setWa();$('ov').classList.remove('hide');$('ovX').focus()}
 function closePrices(){$('ov').classList.add('hide')}
 
 /* ===== catálogo ilustrado ===== */
 function renderCards(){
-  $('cards').innerHTML=Object.keys(BANKS).map(id=>{const b=BANKS[id],op=isOpen(id),nc=META?META[id].comp.length:'';
+  $('cards').innerHTML=GRUPOS.map(([t,d,ids])=>`<div class="gh"><h3>${t}</h3><p>${d}</p></div>`+ids.map(id=>{const b=BANKS[id],op=isOpen(id),nc=META?META[id].comp.length:'';
     return `<article class="card"><div class="illu">${ART(id,{alt:'Ilustración de '+b.name})}</div><div class="bd">
       <span class="tag${op?' on':''}">${op?'Activo':(META?META[id].cnt.reduce((s,x)=>s+x,0):500)+' preguntas'+(nc?' · '+nc+' competencias':'')}</span>
       <h3>${esc(b.name)}</h3><small>${esc(b.who)}</small>
-      <div class="pr"><b>${op?'Listo para resolver':esc(AB(id)?CFG.ab[id]:DIR(id)?CFG.price.r:CFG.price.i)}</b></div>
+      <div class="pr"><b>${op?'Listo para resolver':esc(AB(id)?CFG.ab[id]:RL(id)?PRL(id):DIR(id)?CFG.price.r:CFG.price.i)}</b></div>
       <div class="row">${op?`<button class="btn sm" type="button" data-go="${id}">Resolver</button>`:`<button class="btn sm" type="button" data-buy="${id}">Lo quiero</button>`}</div>
-    </div></article>`}).join('')}
+    </div></article>`}).join('')).join('')}
+for(const [t,d,ids] of GRUPOS){const g=document.createElement('div');g.className='gh';g.innerHTML=`<h3>${t}</h3><p>${d}</p>`;$('pick').append(g,...ids.map(i=>$('bk-'+i).closest('label')))}
 function markPick(){for(const l of $('pick').querySelectorAll('label')){const v=l.querySelector('input').value,op=isOpen(v);l.classList.toggle('open',op);
   let s=l.querySelector('.badge');if(!s){s=document.createElement('span');s.className='badge';l.appendChild(s)}s.textContent=op?'Activo':'Bloqueado'}}
 function renderMine(){const ids=Object.keys(BANKS).filter(isOpen);
   $('mine').innerHTML=ids.length?ids.map(i=>`<li>${esc(BANKS[i].name)}</li>`).join(''):'<li class="none">Aún no ha activado ningún simulacro.</li>'}
 function refreshAccess(){renderCards();markPick();renderMine();showComps()}
 function pickBank(id){bank=id;$('bk-'+id).checked=true;showComps();$('empezar').scrollIntoView({behavior:'smooth'})}
-function wantBank(id){$('fP').value=AB(id)?'i-'+id:AREAS.includes(id)?'d-'+id:DIR(id)?'dir':'i-'+id;setWa();$('acceso').scrollIntoView({behavior:'smooth'});setTimeout(()=>$(me().n?'fP':'fN').focus({preventScroll:true}),400)}
+function wantBank(id){$('fP').value=AB(id)||RL(id)?'i-'+id:AREAS.includes(id)?'d-'+id:DIR(id)?'dir':'i-'+id;setWa();$('acceso').scrollIntoView({behavior:'smooth'});setTimeout(()=>$(me().n?'fP':'fN').focus({preventScroll:true}),400)}
 function startDemo(id){bank=id;$('bk-'+id).checked=true;meta().then(()=>{const B=demoBank(id);begin(B.items.map((_,i)=>i),'pra',0,true)})}
 
 /* ===== informe de resultados ===== */
@@ -1357,6 +1381,26 @@ addEventListener('keydown',e=>{if(!G)return;const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&['p','s','c','x','a','u'].includes(k)&&!free(e.target)){e.preventDefault();e.stopImmediatePropagation()}
   if(e.metaKey&&e.shiftKey&&['3','4','5','s'].includes(k))shield(true)},true);
 addEventListener('keyup',e=>{if(G&&(e.key==='PrintScreen'||e.key==='Snapshot')){shield(true);try{navigator.clipboard.writeText('Contenido protegido · BEXUM').catch(()=>{})}catch(x){}}},true);
+
+/* ===== prueba por casos ===== */
+let marco=null,caso='';
+async function abrirCasos(){
+  const id=bank;await load(id);if(marco)return;caso=id;
+  marco=document.createElement('iframe');marco.id='marco';marco.title=BANKS[id].name;marco.src=CASOSP[id];
+  document.body.appendChild(marco);document.documentElement.style.overflow='hidden';
+}
+function cerrarCasos(){if(!marco)return;marco.remove();marco=null;document.documentElement.style.overflow='';renderHist();$('goCaso').focus({preventScroll:true})}
+addEventListener('message',e=>{if(!marco||e.source!==marco.contentWindow)return;const d=e.data||{},B=cache[caso],p=me();
+  if(d.t==='listo'){const c=((store.get().codes||[]).filter(x=>x.p==='i-'+caso).slice(-1)[0]||{}).c||'';
+    marco.contentWindow.postMessage({t:'abrir',partes:B.comp,casos:B.casos,perfil:{n:p.n||'',e:p.e||'',c:c.slice(-4)}},'*');marco.focus()}
+  else if(d.t==='salir')cerrarCasos();
+  else if(d.t==='fin'){const o=store.get(),t=new Date();o.hist=(o.hist||[]).concat({g:0,d:t.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' '+t.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),b:caso,m:'sim',n:100,s:d.s}).slice(-30);store.set(o)}
+  else if(d.t==='informe'){const a=B.items.map(it=>L.indexOf(d.r[it.n])),by=B.comp.map(()=>[0,0]);let ok=0;
+    B.items.forEach((it,k)=>{by[it.c][1]++;if(a[k]===it.k){ok++;by[it.c][0]++}});
+    cerrarCasos();S={b:caso,m:'sim',qs:B.items.map((_,i)=>i),a,f:a.map(()=>0),rv:{},i:0,t0:d.ini,t1:d.fin,lim:0,done:true,d:false,res:{ok,s:ok,by}};
+    showRes();$('enviar').scrollIntoView()}
+});
+$('goCaso').onclick=()=>abrirCasos().catch(()=>{$('loadMsg').textContent='No se pudo abrir la prueba. Revise su conexión e intente de nuevo.'});
 
 /* eventos */
 $('pick').addEventListener('change',e=>{bank=e.target.value;showComps()});

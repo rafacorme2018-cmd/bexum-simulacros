@@ -488,7 +488,7 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
       <h2>Elija el simulacro de su cargo y su área</h2>
       <p class="lead" style="max-width:70ch">Están organizados por cargo, y cada uno indica cuántas preguntas trae. Todos son cuadernillos ilustrados de preguntas tipo A, B y C, con la justificación de cada respuesta y el resultado por competencia. Se habilita cuando confirmamos su pago.</p>
       <div class="cards" id="cards"></div>
-      <p class="small" style="margin-top:16px">Una prueba docente cuesta $70.000 y una de directivos (rector o coordinador), $80.000. Pedagógica + su área: $90.000. Rector + Coordinador: $100.000. Aptitudes y competencias básicas: $70.000 (docentes) y $80.000 (directivos). Razonamiento lógico para rector o coordinador (100 preguntas): consulte el precio por WhatsApp.</p>
+      <p class="small" style="margin-top:16px">Una prueba docente cuesta $70.000 y una de directivos (rector o coordinador), $80.000. Pedagógica + su área: $90.000. Rector + Coordinador: $100.000. Aptitudes y competencias básicas: $70.000 (docentes) y $80.000 (directivos). Razonamiento lógico para rector o coordinador (100 preguntas): $70.000 cada uno.</p>
     </div>
   </section>
 
@@ -848,7 +848,7 @@ footer .brand svg{width:32px;height:32px}footer .brand b{font-family:Outfit,sans
     <p>Cada simulacro trae 500 preguntas con justificación (140 en las pruebas de aptitudes), modo simulacro con tiempo, práctica por competencia, modo presentación y su informe de resultados. Los de razonamiento lógico traen 25 casos y 100 preguntas en un cuadernillo con tiempo límite.</p>
     <div class="plist" id="plist"></div>
     <p class="pay"><b>Forma de pago:</b> consigne por <b>Nequi al 314 606 6202</b> y envíe el comprobante por WhatsApp al mismo número. Le respondemos con su código de acceso.</p>
-    <p class="small">Valores en pesos colombianos: $70.000 por prueba docente, $80.000 por prueba de directivos, $90.000 pedagógica + su área y $100.000 rector + coordinador.</p>
+    <p class="small">Valores en pesos colombianos: $70.000 por prueba docente, $80.000 por prueba de directivos, $90.000 pedagógica + su área, $100.000 rector + coordinador y $70.000 cada prueba de razonamiento lógico.</p>
     <div class="actions"><a class="btn wa" id="ovWa" href="#" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a><button class="btn alt" type="button" id="ovX">Cerrar</button></div>
   </div>
 </div>
@@ -1023,7 +1023,7 @@ const CFG={
   price:{i:'$70.000',r:'$80.000',d:'$90.000',dir:'$100.000',all:''},
   ab:{abm:'$70.000',abp:'$70.000',abd:'$80.000',abo:'$70.000'}  // pruebas de aptitudes y competencias básicas (140 preguntas)  // i: prueba docente; r: prueba directiva (rector o coordinador)
 };
-CFG.rl={rlr:'',rlc:''};  // precio de los simulacros de razonamiento lógico (100 preguntas). Vacío = «Consultar precio»
+CFG.rl={rlr:'$70.000',rlc:'$70.000'};  // precio de los simulacros de razonamiento lógico (100 preguntas). Vacío = «Consultar precio»
 const CASOSP={rlr:'casos-rector.html',rlc:'casos-coordinador.html'},RL=id=>!!CASOSP[id],PRL=id=>CFG.rl[id]||'Consultar precio';
 const GRUPOS=[['Directivos docentes','Rector, coordinador y director rural',['rec','coo','abd']],
   ['Directivos docentes: razonamiento lógico por casos','25 casos y 100 preguntas para cada cargo, en 180 minutos',['rlr','rlc']],
